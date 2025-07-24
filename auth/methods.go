@@ -36,7 +36,23 @@ func Register(user User, fileName string) error {
 	return nil
 }
 
-func Login() {}
+func Login(fileName string, user User) (bool, error) {
+	err := user.Validate()
+	if err != nil {
+		return false, err
+	}
+
+	actualUser, err := ReadUser(fileName)
+	if err != nil {
+		return false, err
+	}
+
+	if actualUser.Username == user.Username && actualUser.Password == user.Password {
+		return true, nil
+	}
+
+	return false, nil
+}
 
 func ChangeUserName(fileName string, newUserName string) error {
 	// Read the encoded data from the file
