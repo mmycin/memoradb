@@ -1,5 +1,5 @@
 /*
-Copyright © 2025 NAME HERE <EMAIL ADDRESS>
+Copyright © 2025 Tahcin Ul Karim (Mycin) <mycin.mit@gmail.com>
 
 */
 package main

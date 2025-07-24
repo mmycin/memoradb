@@ -100,9 +100,9 @@ func PrintIntro() {
     fmt.Print(creatorPadding)
     color.New(color.LightWhite).Print("Created by ")
     color.New(color.FgMagenta, color.OpBold).Print("Tahcin Ul Karim")
-    color.New(color.FgBlack).Print(" (")
+    color.New(color.HiWhite).Print(" (")
     color.New(color.FgCyan, color.OpItalic).Print("Mycin")
-    color.New(color.FgBlack).Println(")")
+    color.New(color.HiWhite).Println(")")
     
     // Add bottom padding
     fmt.Println()

@@ -34,10 +34,10 @@ func RenderTable(output *os.File, header []string, rows [][]string) {
 	table.Bulk(updatedRows)
 
 	// Footer
-	footer := make([]string, len(updatedHeader))
-	footer[len(updatedHeader)-2] = "Count"
-	footer[len(updatedHeader)-1] = strconv.Itoa(len(rows))
-	table.Footer(footer)
+	// footer := make([]string, len(updatedHeader))
+	// footer[len(updatedHeader)-2] = "Count"
+	// footer[len(updatedHeader)-1] = strconv.Itoa(len(rows))
+	// table.Footer(footer)
 
 	table.Render()
 }

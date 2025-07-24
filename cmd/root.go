@@ -6,6 +6,8 @@ package cmd
 import (
 	"os"
 
+	"github.com/mmycin/memoradb/commands/authorization"
+	"github.com/mmycin/memoradb/shell"
 	"github.com/mmycin/memoradb/utils"
 	"github.com/spf13/cobra"
 )
@@ -17,8 +19,12 @@ var rootCmd = &cobra.Command{
 	Long:  "MemoraDB is a CLI-based, file-backed, reversible key-value cache database written in Go.",
 	// Uncomment the following line if your bare application
 	// has an action associated with it:
-	Run: func(cmd *cobra.Command, args []string) { 
-		utils.PrintIntro()
+	Run: func(cmd *cobra.Command, args []string) {
+		isLoggedIn := authorization.Authorize() 
+		if isLoggedIn {
+			utils.PrintIntro()
+			shell.StartShellSession()
+		}
 	},
 }
 

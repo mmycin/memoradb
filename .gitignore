@@ -1,5 +1,6 @@
 .vscode
 .cache
+.data
 .idea
 .DS_Store
 .env

@@ -1,8 +1,15 @@
 package utils
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/base64"
 )
+
+func HashPassword(pwd string) string {
+	hash := sha256.Sum256([]byte(pwd))
+	return hex.EncodeToString(hash[:])
+}
 
 func Encode(data string) string {
 	key := byte(0xAA)
