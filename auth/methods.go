@@ -3,7 +3,6 @@ package auth
 import (
 	"encoding/json"
 
-	algorithm "github.com/mmycin/memoradb/algorithms"
 	"github.com/mmycin/memoradb/utils"
 )
 
@@ -24,7 +23,7 @@ func Register(user User, fileName string) error {
 		return err
 	}
 
-	encodedData := algorithm.Encode(string(jsonData))
+	encodedData := utils.Encode(string(jsonData))
 
 
 	// Write the encoded data to a file
@@ -62,7 +61,7 @@ func ChangeUserName(fileName string, newUserName string) error {
 	}
 
 	// Decode the data
-	decodedData := algorithm.Decode(encodedData)
+	decodedData := utils.Decode(encodedData)
 
 	// Unmarshal the decoded data into a User struct
 	var user User
@@ -81,7 +80,7 @@ func ChangeUserName(fileName string, newUserName string) error {
 	}
 
 	// Encode the JSON data
-	encodedData = algorithm.Encode(string(jsonData))
+	encodedData = utils.Encode(string(jsonData))
 
 	// Write the encoded data to the file
 	err = utils.WriteToFile(encodedData, fileName)
@@ -99,7 +98,7 @@ func ChangePassword(fileName string, newPassword string) error {
 	}
 
 	// Decode the data
-	decodedData := algorithm.Decode(encodedData)
+	decodedData := utils.Decode(encodedData)
 
 	// Unmarshal the decoded data into a User struct
 	var user User
@@ -118,7 +117,7 @@ func ChangePassword(fileName string, newPassword string) error {
 	}
 
 	// Encode the JSON data
-	encodedData = algorithm.Encode(string(jsonData))
+	encodedData = utils.Encode(string(jsonData))
 
 	// Write the encoded data to the file
 	err = utils.WriteToFile(encodedData, fileName)
@@ -136,7 +135,7 @@ func ReadUser(fileName string) (User, error) {
 	}
 
 	// Decode the data
-	decodedData := algorithm.Decode(encodedData)
+	decodedData := utils.Decode(encodedData)
 
 	// Unmarshal the decoded data into a User struct
 	var user User

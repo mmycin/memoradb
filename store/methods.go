@@ -3,7 +3,7 @@ package store
 import (
 	"fmt"
 
-	"github.com/mmycin/memoradb/algorithms"
+	"github.com/mmycin/memoradb/utils"
 )
 
 // Get returns value for key and bool flag.
@@ -11,11 +11,11 @@ func (s *Store) Get(key string) (string, bool) {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 
-	encodedKey := algorithm.Encode(key)
+	encodedKey := utils.Encode(key)
 
 	for _, e := range s.data.Body {
 		if e.Key == encodedKey {
-			return algorithm.Decode(e.Value), true
+			return utils.Decode(e.Value), true
 		}
 	}
 	return "", false
@@ -26,8 +26,8 @@ func (s *Store) Set(key, value string) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
-	encodedKey := algorithm.Encode(key)
-	encodedValue := algorithm.Encode(value)
+	encodedKey := utils.Encode(key)
+	encodedValue := utils.Encode(value)
 
 	for i, e := range s.data.Body {
 		if e.Key == encodedKey {
@@ -49,8 +49,8 @@ func (s *Store) All() []body {
 	cpy := make([]body, len(s.data.Body))
 	for i, e := range s.data.Body {
 		cpy[i] = body{
-			Key:   algorithm.Decode(e.Key),
-			Value: algorithm.Decode(e.Value),
+			Key:   utils.Decode(e.Key),
+			Value: utils.Decode(e.Value),
 		}
 	}
 	return cpy
@@ -62,7 +62,7 @@ func (s *Store) Delete(key string) error {
 	defer s.mu.Unlock()
 
 	for i, e := range s.data.Body {
-		storedKey := algorithm.Decode(e.Key)
+		storedKey := utils.Decode(e.Key)
 		if storedKey == key {
 			s.data.Body = append(s.data.Body[:i], s.data.Body[i+1:]...)
 			s.data.Count--
@@ -78,14 +78,14 @@ func (s *Store) UpdateKey(oldKey, newKey string) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
-	encodedNewKey:= algorithm.Encode(newKey)
+	encodedNewKey:= utils.Encode(newKey)
 
 	for i, e := range s.data.Body {
-		storedKey := algorithm.Decode(e.Key)
+		storedKey := utils.Decode(e.Key)
 		if storedKey == oldKey {
 			// check for conflict with newKey
 			for _, existing := range s.data.Body {
-				k := algorithm.Decode(existing.Key)
+				k := utils.Decode(existing.Key)
 				if k == newKey {
 					return fmt.Errorf("new key already exists")
 				}
