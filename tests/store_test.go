@@ -149,3 +149,73 @@ func TestStore_All(t *testing.T) {
 		}
 	}
 }
+
+func TestStore_Delete(t *testing.T) {
+	path := testDBPath()
+	cleanupTestDB(t, path)
+	defer cleanupTestDB(t, path)
+
+	s, err := store.NewStore(path)
+	if err != nil {
+		t.Fatalf("Failed to create store: %v", err)
+	}
+
+	if err := s.Set("temp", "delete me"); err != nil {
+		t.Fatalf("Set failed: %v", err)
+	}
+
+	if err := s.Delete("temp"); err != nil {
+		t.Fatalf("Delete failed: %v", err)
+	}
+
+	if _, ok := s.Get("temp"); ok {
+		t.Fatal("Expected key to be deleted")
+	}
+}
+
+func TestStore_UpdateKey(t *testing.T) {
+	path := testDBPath()
+	cleanupTestDB(t, path)
+	defer cleanupTestDB(t, path)
+
+	s, err := store.NewStore(path)
+	if err != nil {
+		t.Fatalf("Failed to create store: %v", err)
+	}
+
+	if err := s.Set("old", "value"); err != nil {
+		t.Fatalf("Set failed: %v", err)
+	}
+
+	if err := s.UpdateKey("old", "new"); err != nil {
+		t.Fatalf("UpdateKey failed: %v", err)
+	}
+
+	if _, ok := s.Get("old"); ok {
+		t.Fatal("Old key should not exist")
+	}
+
+	val, ok := s.Get("new")
+	if !ok || val != "value" {
+		t.Fatalf("New key not found or incorrect value: got %q", val)
+	}
+}
+
+func TestStore_UpdateKeyConflict(t *testing.T) {
+	path := testDBPath()
+	cleanupTestDB(t, path)
+	defer cleanupTestDB(t, path)
+
+	s, err := store.NewStore(path)
+	if err != nil {
+		t.Fatalf("Failed to create store: %v", err)
+	}
+
+	s.Set("k1", "v1")
+	s.Set("k2", "v2")
+
+	err = s.UpdateKey("k1", "k2")
+	if err == nil {
+		t.Fatal("Expected conflict error on key update")
+	}
+}
