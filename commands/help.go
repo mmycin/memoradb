@@ -22,7 +22,7 @@ func Help() {
 		{"CREATE STORE store_name", "Create a new data store"},
 		{"USE store_name", "Switch to a data store"},
 		{"UNUSE store_name", "Unselect current data store"},
-		{"LIST", "List all available stores"},
+		{"LIST ALL", "List all available stores"},
 		{"QUIT", "Exit the MemoraDB shell"},
 	}
 

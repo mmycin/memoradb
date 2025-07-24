@@ -16,6 +16,12 @@ import (
 )
 
 func Authorize() bool {
+	memPath := filepath.Join(".data", utils.Encode(".mem"))
+	if _, err := os.Stat(memPath); os.IsNotExist(err) {
+		fmt.Println("🔓 No session found. Creating new session...")
+		_, _ = Authenticate(auth.User{})
+		return true
+	}
 	exPath := filepath.Join(".data", utils.Encode("var"), utils.Encode(".ex"))	
 
 	// Try to read existing session token
