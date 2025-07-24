@@ -46,7 +46,7 @@ func StartShellSession() {
 		command := strings.TrimSuffix(line, ";")
 		command = strings.TrimSpace(command)
 
-		if strings.EqualFold(command, "quit") {
+		if strings.EqualFold(command, "quit") || strings.EqualFold(command, ".quit") {
 			Terminate()
 		}
 

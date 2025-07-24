@@ -8,12 +8,13 @@ import (
 	"time"
 
 	"github.com/mmycin/memoradb/auth"
+	"github.com/mmycin/memoradb/utils"
 )
 
 func Authenticate(user auth.User) (bool, error) {
 	// 1. Set path to .data/.mem
 	dataDir := ".data"
-	memDir := filepath.Join(dataDir, ".mem")
+	memDir := filepath.Join(dataDir, utils.Encode(".mem"))
 
 	// 2. Create directory if it doesn't exist
 	if _, err := os.Stat(memDir); os.IsNotExist(err) {
@@ -32,6 +33,7 @@ func Authenticate(user auth.User) (bool, error) {
 	if len(files) == 0 {
 		// No file: create a file with current unix time as name and write "hello"
 		fileName := fmt.Sprintf("%d", time.Now().Unix())
+		fileName = utils.Encode(fileName)
 		filePath := filepath.Join(memDir, fileName)
 
 		err := auth.Register(auth.User{}, filePath)
