@@ -4,6 +4,7 @@ go 1.24.5
 
 require (
 	github.com/go-ozzo/ozzo-validation/v4 v4.3.0
+	github.com/magefile/mage v1.15.0
 	github.com/olekukonko/tablewriter v1.0.8
 )
 
