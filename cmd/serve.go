@@ -2,6 +2,8 @@ package cmd
 
 import (
 	"fmt"
+
+	"github.com/mmycin/memoradb/web/internals"
 	"github.com/spf13/cobra"
 )
 
@@ -13,6 +15,8 @@ var serveCmd = &cobra.Command{
 	Run: func(cmd *cobra.Command, args []string) {
 		fmt.Printf("Starting MemoraDB server on port %d...\n", port)
 		// Your server start logic here, e.g., StartServer(port)
+		internals.StartServer(port)
+		select {} // Block until user terminates
 	},
 }
 
