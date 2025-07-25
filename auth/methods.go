@@ -28,9 +28,13 @@ func Register(user User, fileName string) error {
 	}
 
 	encodedData := utils.Encode(string(jsonData))
+	encodedDataBuf, err := utils.WriteBuffer(encodedData)
+	if err != nil {
+		return err
+	}
 
 	// Write the encoded data to a file
-	err = utils.WriteToFile(encodedData, fileName)
+	err = utils.WriteToFile(encodedDataBuf, fileName)
 	if err != nil {
 		return err
 	}
@@ -60,12 +64,16 @@ func Login(fileName string, user User) (bool, error) {
 }
 
 func ChangeUserName(fileName string, newUserName string) error {
-	encodedData, err := utils.ReadFromFile[string](fileName)
+	encodedData, err := utils.ReadFromFile[[]byte](fileName)
+	if err != nil {
+		return err
+	}
+	encodedStr, err := utils.ReadBuffer(encodedData)
 	if err != nil {
 		return err
 	}
 
-	decodedData := utils.Decode(encodedData)
+	decodedData := utils.Decode(encodedStr)
 
 	var user User
 	err = json.Unmarshal([]byte(decodedData), &user)
@@ -80,9 +88,9 @@ func ChangeUserName(fileName string, newUserName string) error {
 		return err
 	}
 
-	encodedData = utils.Encode(string(jsonData))
+	encodedOutData := utils.Encode(string(jsonData))
 
-	err = utils.WriteToFile(encodedData, fileName)
+	err = utils.WriteToFile(encodedOutData, fileName)
 	if err != nil {
 		return err
 	}
@@ -90,12 +98,17 @@ func ChangeUserName(fileName string, newUserName string) error {
 }
 
 func ChangePassword(fileName string, oldPassword, newPassword string) error {
-	encodedData, err := utils.ReadFromFile[string](fileName)
+	encodedData, err := utils.ReadFromFile[[]byte](fileName)
 	if err != nil {
 		return err
 	}
 
-	decodedData := utils.Decode(encodedData)
+	encodedStr, err := utils.ReadBuffer(encodedData)
+	if err != nil {
+		return err
+	}
+
+	decodedData := utils.Decode(encodedStr)
 
 	var user User
 	err = json.Unmarshal([]byte(decodedData), &user)
@@ -116,9 +129,9 @@ func ChangePassword(fileName string, oldPassword, newPassword string) error {
 		return err
 	}
 
-	encodedData = utils.Encode(string(jsonData))
+	encodedOutData := utils.Encode(string(jsonData))
 
-	err = utils.WriteToFile(encodedData, fileName)
+	err = utils.WriteToFile(encodedOutData, fileName)
 	if err != nil {
 		return err
 	}
@@ -126,12 +139,16 @@ func ChangePassword(fileName string, oldPassword, newPassword string) error {
 }
 
 func ReadUser(fileName string) (User, error) {
-	encodedData, err := utils.ReadFromFile[string](fileName)
+	encodedData, err := utils.ReadFromFile[[]byte](fileName)
 	if err != nil {
 		return User{}, err
 	}
 
-	decodedData := utils.Decode(encodedData)
+	encodedStr, err := utils.ReadBuffer(encodedData)
+	if err != nil {
+		return User{}, err
+	}
+	decodedData := utils.Decode(encodedStr)
 
 	var user User
 	err = json.Unmarshal([]byte(decodedData), &user)

@@ -21,3 +21,15 @@ func Build() error {
 	fmt.Printf("Building for %s, output: %s\n", runtime.GOOS, output)
 	return sh.RunV("go", "build", "-ldflags=-s -w", "-o", output, "main.go")
 }
+
+func Run() error {
+	return sh.RunV("go", "run", "main.go")
+}
+
+func Serve() error {
+	return sh.RunV("go", "run", "main.go", "serve")
+}
+
+func Clean() error {
+	return sh.Rm("bin")
+}

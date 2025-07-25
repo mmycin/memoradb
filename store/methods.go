@@ -93,8 +93,6 @@ func (s *Store) UpdateKey(key, newValue string) error {
 	return fmt.Errorf("key not found")
 }
 
-
-
 func (s *Store) RenameKey(oldKey, newKey string) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -117,7 +115,6 @@ func (s *Store) RenameKey(oldKey, newKey string) error {
 	
 	return fmt.Errorf("old key not found")
 }
-
 
 func RenameStore(oldName, newName string) error {
 	var mu sync.Mutex
