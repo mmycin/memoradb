@@ -7,27 +7,36 @@ import (
 	"github.com/mmycin/memoradb/commands"
 )
 
+// SuggestCommand returns a suggested command based on the input command.
 func SuggestCommand(input string) string {
 	commands := commands.Commands
-	input = strings.ToLower(input)
-	minDistance := len(input) + 10 // large number
+	input = strings.ToLower(strings.TrimSpace(input))
+	if input == "" {
+		return ""
+	}
+
+	inputWords := strings.Fields(input)
+	minDistance := 3 // Fixed threshold for acceptable suggestions
 	suggestion := ""
 
 	for _, cmd := range commands {
-		// Compare only the command name part before first space (optional)
 		cmdName := strings.ToLower(cmd.Name)
-		// Optionally strip params: cmdName = strings.Split(cmdName, " ")[0]
+		cmdWords := strings.Fields(cmdName)
+		
+		// Compare the first word of the input with the first word of the command
+		if len(inputWords) > 0 && len(cmdWords) > 0 {
+			firstWordDist := levenshtein.ComputeDistance(inputWords[0], cmdWords[0])
+			// For multi-word commands, also consider the full command
+			fullDist := levenshtein.ComputeDistance(input, cmdName)
 
-		dist := levenshtein.ComputeDistance(input, cmdName)
-		if dist < minDistance {
-			minDistance = dist
-			suggestion = cmd.Name
+			// Suggest if either the first word is close or the full command is close
+			if firstWordDist <= 1 || (fullDist <= minDistance && len(inputWords) <= len(cmdWords)+1) {
+				if suggestion == "" || fullDist < levenshtein.ComputeDistance(input, strings.ToLower(suggestion)) {
+					suggestion = cmd.Name
+				}
+			}
 		}
 	}
 
-	// Threshold for suggestion
-	if minDistance <= 3 && suggestion != "" {
-		return suggestion
-	}
-	return ""
+	return suggestion
 }

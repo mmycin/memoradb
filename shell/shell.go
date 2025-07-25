@@ -9,6 +9,7 @@ import (
 
 	"github.com/chzyer/readline"
 	"github.com/mmycin/memoradb/commands"
+	"github.com/mmycin/memoradb/utils"
 )
 
 // StartShellSession runs the interactive shell session.
@@ -16,7 +17,12 @@ func StartShellSession() {
 	// Initialize Lua bindings once
 	InitLua()
 
-	rl, err := readline.New("memora> ")
+	rl, err := readline.NewEx(&readline.Config{
+		Prompt:          "memora > ",
+		HistoryFile:     ".data/" + utils.Encode(".history"),
+		AutoComplete:    &Completer{},
+		InterruptPrompt: "^C",
+	})
 	if err != nil {
 		panic(err)
 	}

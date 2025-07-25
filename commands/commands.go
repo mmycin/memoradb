@@ -2,13 +2,13 @@ package commands
 
 var Commands = []Command{
 	{".help", "Show this help message"},
-	{"cls", "Clear the screen"},
+	{"CLS", "Clear the screen"},
 	{"GET key", "Retrieve value by key"},
 	{"SET key = value", "Insert or update a key-value pair"},
 	{"UPDATE key = value", "Update an existing key's value"},
 	{"DELETE key", "Delete a key-value pair"},
-	{"DELETE STORE store_name", "Delete a data store"},
-	{"SHOW ALL", "Display all key-value pairs"},
+	{"DROP store_name", "Delete a data store"},
+	{"SHOW STORES", "Show all available data stores"},
 	{"SHOW USER", "Show the current authenticated user"},
 	{"CHANGE PASSWORD", "Change the current user password"},
 	{"CHANGE USERNAME", "Change the current username"},
