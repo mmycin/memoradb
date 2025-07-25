@@ -17,13 +17,14 @@ func Encode(data string) string {
 	for i := range data {
 		encoded[i] = data[i] ^ key
 	}
-	return base64.StdEncoding.EncodeToString(encoded)
+	return base64.RawURLEncoding.EncodeToString(encoded) // URL-safe, no padding
 }
 
+
 func Decode(data string) string {
-	raw, err := base64.StdEncoding.DecodeString(data)
+	raw, err := base64.RawURLEncoding.DecodeString(data)
 	if err != nil {
-		return "" // or log error
+		return "" // or handle the error properly
 	}
 	decoded := make([]byte, len(raw))
 	for i := range raw {

@@ -1,0 +1,214 @@
+package shell
+
+import (
+	"fmt"
+	"os"
+	"strings"
+
+	"github.com/mmycin/memoradb/store"
+	"github.com/mmycin/memoradb/table"
+	"github.com/mmycin/memoradb/utils"
+)
+
+func useStore(name string) {
+	encoded := utils.Encode(name)
+	storePath := storeDir + "/" + encoded
+	if _, err := os.Stat(storePath); os.IsNotExist(err) {
+		fmt.Printf("No store found named: %s\n", name)
+		return
+	}
+	storeName = storePath
+	isStoreSelected = true
+	fmt.Printf("Using store: %s\n", name)
+}
+
+func createStore(name string) {
+	encoded := utils.Encode(name)
+	storePath := storeDir + "/" + encoded
+	if err := os.MkdirAll(storeDir, 0755); err != nil {
+		fmt.Printf("Error creating store directory: %v\n", err)
+		return
+	}
+	if _, err := os.Stat(storePath); err == nil {
+		fmt.Printf("Store already exists: %s\n", name)
+		return
+	}
+	file, err := os.Create(storePath)
+	if err != nil {
+		fmt.Printf("Error creating store: %v\n", err)
+		return
+	}
+	defer file.Close()
+	fmt.Printf("Created store: %s\n", name)
+}
+
+func dropStore(name string) {
+	encoded := utils.Encode(name)
+	storePath := storeDir + "/" + encoded
+	if _, err := os.Stat(storePath); os.IsNotExist(err) {
+		fmt.Printf("Store does not exist: %s\n", name)
+		return
+	}
+	if err := os.Remove(storePath); err != nil {
+		fmt.Printf("Error deleting store: %v\n", err)
+		return
+	}
+	fmt.Printf("Deleted store: %s\n", name)
+}
+
+func getKeyValue(rest []string) {
+	if storeName == "" || !isStoreSelected {
+		fmt.Println("Error: no store selected")
+		return
+	}
+	key := rest[0]
+	st, err := store.NewStore(storeName)
+	if err != nil {
+		fmt.Printf("Error accessing store: %v\n", err)
+		return
+	}
+
+	val, found := st.Get(key); 
+	if !found {
+		fmt.Println("Null")
+		return
+	}
+	fmt.Println(val)
+}
+
+func getAllKeys() {
+	if storeName == "" || !isStoreSelected {
+		fmt.Println("Error: no store selected")
+		return
+	}
+
+	st, err := store.NewStore(storeName)
+	if err != nil {
+		fmt.Printf("Error accessing store: %v\n", err)
+		return
+	}
+
+	keys := st.All() // This should return []store.Pair or similar
+	var rows [][]string
+	if len(keys) == 0 {
+		rows = [][]string{{"NULL", "NULL"}}
+	}
+
+	for _, kv := range keys {
+		rows = append(rows, []string{kv.Key, kv.Value})
+	}
+
+	table.RenderTable(os.Stdout, []string{"Key", "Value"}, rows, false)
+}
+
+func setKeyValue(rest []string) {
+	if storeName == "" || !isStoreSelected {
+		fmt.Println("Error: no store selected")
+		return
+	}
+	key := rest[0]
+	value := strings.Join(rest[1:], " ")
+	st, err := store.NewStore(storeName)
+	if err != nil {
+		fmt.Printf("Error accessing store: %v\n", err)
+		return
+	}
+	if err := st.Set(key, value); err != nil {
+		fmt.Printf("Error setting key: %v\n", err)
+		return
+	}
+	// fmt.Printf("Key '%s' set successfully.\n", key)
+}
+
+func updateKeyValue(rest []string) {
+	if storeName == "" || !isStoreSelected {
+		fmt.Println("Error: no store selected")
+		return
+	}
+	key := rest[0]
+	value := strings.Join(rest[1:], " ")
+	st, err := store.NewStore(storeName)
+	if err != nil {
+		fmt.Printf("Error accessing store: %v\n", err)
+		return
+	}
+	if err := st.UpdateKey(key, value); err != nil {
+		fmt.Printf("Error updating key: %v\n", err)
+		return
+	} else {
+		fmt.Println("1 row affected.")
+	}
+}
+
+func renameKey(rest []string) {
+	if storeName == "" || !isStoreSelected {
+		fmt.Println("Error: no store selected")
+		return
+	}
+	oldKey := rest[1]
+	newKey := rest[2]
+	st, err := store.NewStore(storeName)
+	if err != nil {
+		fmt.Printf("Error accessing store: %v\n", err)
+		return
+	}
+	if err := st.RenameKey(oldKey, newKey); err != nil {
+		fmt.Printf("Error renaming key: %v\n", err)
+		return
+	} else {
+		fmt.Println("1 row affected.")
+	}
+}
+
+func deleteKey(key string) {
+	if storeName == "" || !isStoreSelected {
+		fmt.Println("Error: no store selected")
+		return
+	}
+	st, err := store.NewStore(storeName)
+	if err != nil {
+		fmt.Printf("Error accessing store: %v\n", err)
+		return
+	}
+	if err := st.Delete(key); err != nil {
+		fmt.Printf("Error deleting key: %v\n", err)
+		return
+	}
+}
+
+func showStores() {
+	info, err := os.Stat(storeDir)
+	if err != nil || !info.IsDir() {
+		table.RenderTable(os.Stdout, []string{"Store"}, [][]string{{"NULL"}}, false)
+		return
+	}
+
+	files, err := os.ReadDir(storeDir)
+	if err != nil {
+		fmt.Printf("Error reading directory: %v\n", err)
+		return
+	}
+
+	var data [][]string
+	for _, file := range files {
+		if !file.IsDir() {
+			name := utils.Decode(file.Name())
+			data = append(data, []string{name})
+		}
+	}
+	if len(data) == 0 {
+		data = [][]string{{"NULL"}}
+	}
+	table.RenderTable(os.Stdout, []string{"Store"}, data, false)
+}
+
+func renameStore(rest []string) {
+	oldName := rest[1]
+	newName := rest[2]
+	
+	if err := store.RenameStore(oldName, newName); err != nil {
+		fmt.Printf("Error renaming store: %v\n", err)
+		return
+	}
+	fmt.Printf("Store renamed successfully.\n")
+}

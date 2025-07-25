@@ -2,6 +2,8 @@ package store
 
 import (
 	"fmt"
+	"os"
+	"sync"
 
 	"github.com/mmycin/memoradb/utils"
 )
@@ -73,26 +75,78 @@ func (s *Store) Delete(key string) error {
 }
 
 
-// UpdateKey renames a key, preserving its value.
-func (s *Store) UpdateKey(oldKey, newKey string) error {
+// UpdateKey updates a key's value.
+func (s *Store) UpdateKey(key, newValue string) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
-	encodedNewKey:= utils.Encode(newKey)
+	encodedKey := utils.Encode(key)
+	encodedValue := utils.Encode(newValue)
 
 	for i, e := range s.data.Body {
-		storedKey := utils.Decode(e.Key)
-		if storedKey == oldKey {
-			// check for conflict with newKey
-			for _, existing := range s.data.Body {
-				k := utils.Decode(existing.Key)
-				if k == newKey {
-					return fmt.Errorf("new key already exists")
-				}
-			}
+		if e.Key == encodedKey {
+			s.data.Body[i].Value = encodedValue
+			return s.saveNoLock()
+		}
+	}
+
+	return fmt.Errorf("key not found")
+}
+
+
+
+func (s *Store) RenameKey(oldKey, newKey string) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	
+	encodedNewKey := utils.Encode(newKey)
+	
+	// Check if newKey already exists
+	for _, entry := range s.data.Body {
+		if utils.Decode(entry.Key) == newKey {
+			return fmt.Errorf("new key already exists")
+		}
+	}
+	
+	for i, e := range s.data.Body {
+		if utils.Decode(e.Key) == oldKey {
 			s.data.Body[i].Key = encodedNewKey
 			return s.saveNoLock()
 		}
 	}
+	
 	return fmt.Errorf("old key not found")
+}
+
+
+func RenameStore(oldName, newName string) error {
+	var mu sync.Mutex
+	mu.Lock()
+	defer mu.Unlock()
+	var storeDir = "./.data/" + utils.Encode(".store")
+
+	encodedOldName := utils.Encode(oldName)
+	encodedNewName := utils.Encode(newName)
+
+	oldPath := storeDir + "/" + encodedOldName
+	newPath := storeDir + "/" + encodedNewName
+
+
+	// Check if old store file exists
+	if _, err := os.Stat(oldPath); os.IsNotExist(err) {
+		return fmt.Errorf("store %s does not exist", oldName)
+	}
+
+	// Check if new store file already exists
+	if _, err := os.Stat(newPath); err == nil {
+		return fmt.Errorf("store %s already exists", newName)
+	}
+
+	// Rename the file
+	if err := os.Rename(oldPath, newPath); err != nil {
+		return fmt.Errorf("failed to rename store: %v", err)
+	}
+
+
+	return nil
 }

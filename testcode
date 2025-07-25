@@ -1,0 +1,13 @@
+package main
+
+import (
+	"fmt"
+
+	"github.com/mmycin/memoradb/utils"
+)
+
+func main() {
+
+	name := utils.GetFileName("./", ".data", ".store", "memory")
+	fmt.Println(name)
+}

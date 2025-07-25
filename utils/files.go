@@ -2,7 +2,10 @@ package utils
 
 import (
 	"errors"
+	"fmt"
 	"os"
+	"path/filepath"
+	"strings"
 )
 
 // WriteToFile writes a string or []byte to a file.
@@ -42,4 +45,14 @@ func ReadFromFile[T any](fileName string) (T, error) {
 	default:
 		return zero, errors.New("unsupported data type for ReadFromFile: only string and []byte are allowed")
 	}
+}
+
+
+func GetFileName(path ...string) string {
+	fmt.Println(path)
+	for i := range path {
+		path[i] = Encode(path[i])
+	}
+	stringPath := strings.Join(path, "/")
+	return strings.TrimSuffix(stringPath, filepath.Ext(stringPath))
 }

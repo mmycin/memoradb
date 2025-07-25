@@ -7,6 +7,7 @@ var Commands = []Command{
 	{"SET key = value", "Insert or update a key-value pair"},
 	{"UPDATE key = value", "Update an existing key's value"},
 	{"DELETE key", "Delete a key-value pair"},
+	{"DELETE STORE store_name", "Delete a data store"},
 	{"SHOW ALL", "Display all key-value pairs"},
 	{"SHOW USER", "Show the current authenticated user"},
 	{"CHANGE PASSWORD", "Change the current user password"},
@@ -18,5 +19,4 @@ var Commands = []Command{
 	{"QUIT", "Exit the MemoraDB shell"},
 	{"MODE DEFAULT", "Set the default Shell Mode"},
 	{"MODE SCRIPT", "Set the shell to run Lua scripts"},
-	{"QUIT", "Exit the MemoraDB shell"},
 }

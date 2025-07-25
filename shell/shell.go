@@ -90,22 +90,31 @@ func StartShellSession() {
 
 		// Evaluate non-script commands with suggestion for unknown commands
 		found := false
-		for _, cmd := range commands.Commands {
-			if strings.EqualFold(command, cmd.Name) {
-				Eval(command)
-				found = true
-				break
+		command = strings.TrimSpace(command)
+		commandList := strings.Fields(command) // split by spaces, handles multiple spaces
+
+		if len(commandList) > 1 {
+			EvalMulti(commandList)
+			found = true
+		} else {
+			for _, cmd := range commands.Commands {
+				if strings.EqualFold(command, cmd.Name) {
+					Eval(command)
+					found = true
+					break
+				}
 			}
 		}
 
 		if !found {
-			suggestion := SuggestCommand(command)
+			suggestion := SuggestCommand(command) // assuming your SuggestCommand uses commands.Commands internally
 			if suggestion != "" {
 				fmt.Printf("Command not recognized. Did you mean '%s'?\n", suggestion)
 			} else {
 				fmt.Println("Command not recognized.")
 			}
 		}
-	}
-}
 
+	}
+
+}

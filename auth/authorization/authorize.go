@@ -70,7 +70,7 @@ func Authorize() bool {
 
 		if authenticated {
 			// Generate new expiration time (current + 2 mins)
-			expireTime := time.Now().Add(7 * time.Minute).Unix()
+			expireTime := time.Now().Add(15 * time.Minute).Unix()
 			encoded := base64.StdEncoding.EncodeToString([]byte(fmt.Sprintf("%d", expireTime)))
 
 			// Ensure directory exists
