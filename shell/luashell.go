@@ -18,8 +18,117 @@ func InitLua() {
 		commands.Help()
 		return 0
 	}))
-	// TODO: add get/set/del, etc here later
+
+	Lua.SetGlobal("cls", Lua.NewFunction(func(L *lua.LState) int {
+		commands.ClearScreen()
+		return 0
+	}))
+
+	Lua.SetGlobal("change_password", Lua.NewFunction(func(L *lua.LState) int {
+		changePassword()
+		return 0
+	}))
+
+	Lua.SetGlobal("change_username", Lua.NewFunction(func(L *lua.LState) int {
+		username := L.ToString(1)
+		changeUsername(username)
+		return 0
+	}))
+
+	Lua.SetGlobal("show_stores", Lua.NewFunction(func(L *lua.LState) int {
+		showStores()
+		return 0
+	}))
+
+	Lua.SetGlobal("show_user", Lua.NewFunction(func(L *lua.LState) int {
+		showUser()
+		return 0
+	}))
+
+	Lua.SetGlobal("use", Lua.NewFunction(func(L *lua.LState) int {
+		store := L.ToString(1)
+		useStore(store)
+		return 0
+	}))
+
+	Lua.SetGlobal("use_store", Lua.NewFunction(func(L *lua.LState) int {
+		store := L.ToString(1)
+		useStore(store)
+		return 0
+	}))
+
+	Lua.SetGlobal("unuse", Lua.NewFunction(func(L *lua.LState) int {
+		storeName = ""
+		isStoreSelected = false
+		fmt.Println("Store unselected.")
+		return 0
+	}))
+
+	Lua.SetGlobal("unuse_store", Lua.NewFunction(func(L *lua.LState) int {
+		storeName = ""
+		isStoreSelected = false
+		fmt.Println("Store unselected.")
+		return 0
+	}))
+
+	Lua.SetGlobal("create_store", Lua.NewFunction(func(L *lua.LState) int {
+		store := L.ToString(1)
+		createStore(store)
+		return 0
+	}))
+
+	Lua.SetGlobal("drop_store", Lua.NewFunction(func(L *lua.LState) int {
+		store := L.ToString(1)
+		dropStore(store)
+		return 0
+	}))
+
+	Lua.SetGlobal("set", Lua.NewFunction(func(L *lua.LState) int {
+		key := L.ToString(1)
+		value := L.ToString(2)
+		setKeyValue([]string{key, value})
+		return 0
+	}))
+
+	Lua.SetGlobal("get", Lua.NewFunction(func(L *lua.LState) int {
+		key := L.ToString(1)
+		getKeyValue([]string{key})
+		return 0
+	}))
+
+	Lua.SetGlobal("update", Lua.NewFunction(func(L *lua.LState) int {
+		key := L.ToString(1)
+		value := L.ToString(2)
+		updateKeyValue([]string{key, value})
+		return 0
+	}))
+
+	Lua.SetGlobal("rename_store", Lua.NewFunction(func(L *lua.LState) int {
+		oldName := L.ToString(1)
+		newName := L.ToString(2)
+		renameStore([]string{"store", oldName, newName})
+		return 0
+	}))
+
+	Lua.SetGlobal("rename_key", Lua.NewFunction(func(L *lua.LState) int {
+		oldKey := L.ToString(1)
+		newKey := L.ToString(2)
+		renameKey([]string{"key", oldKey, newKey})
+		return 0
+	}))
+
+	Lua.SetGlobal("delete_key", Lua.NewFunction(func(L *lua.LState) int {
+		key := L.ToString(1)
+		deleteKey(key)
+		return 0
+	}))
+
+	Lua.SetGlobal("list_all", Lua.NewFunction(func(L *lua.LState) int {
+		getAllKeys() // empty rest slice
+		return 0
+	}))
 }
+
 
 // LuaShell executes a single Lua command string
 func LuaShell(command string) {

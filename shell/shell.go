@@ -66,19 +66,10 @@ func StartShellSession() {
 			fmt.Println("Script mode set. Type Lua commands. Use `exit` to leave.")
 			rl.SetPrompt("(script) memora> ") // Change prompt for script mode
 			for {
-				scriptLine, err := rl.Readline()
-				if err == readline.ErrInterrupt {
-					if len(scriptLine) == 0 {
-						break
-					} else {
-						continue
-					}
-				} else if err != nil {
-					break
-				}
-
+				scriptLine, _ := rl.Readline()
+				
 				scriptLine = strings.TrimSpace(scriptLine)
-				if scriptLine == "" || scriptLine == "exit" {
+				if scriptLine == "exit" {
 					break
 				}
 
