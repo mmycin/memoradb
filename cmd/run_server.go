@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/mmycin/memoradb/web/internals"
+	"github.com/mmycin/memoradb/web"
 	"github.com/spf13/cobra"
 )
 
@@ -20,7 +20,7 @@ var runServerCmd = &cobra.Command{
 			}
 		}
 		fmt.Printf("🚀 MemoraDB is now running on port %d\n", port)
-		internals.StartServer(port)
+		web.StartServer(port)
 	},
 }
 

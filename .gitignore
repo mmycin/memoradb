@@ -11,7 +11,7 @@
 .env.development
 .env.test
 
-testcode.go
+testcode
 
 go.sum
 
