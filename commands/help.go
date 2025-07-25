@@ -24,6 +24,9 @@ func Help() {
 		{"UNUSE store_name", "Unselect current data store"},
 		{"LIST ALL", "List all available stores"},
 		{"QUIT", "Exit the MemoraDB shell"},
+		{"MODE DEFAULT", "Set the default Shell Mode"},
+		{"MODE SCRIPT", "Set the shell to run Lua scripts"},
+		{"QUIT", "Exit the MemoraDB shell"},
 	}
 
 	table.RenderTable(os.Stdout, header, rows, false)

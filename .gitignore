@@ -16,3 +16,4 @@ testcode.go
 go.sum
 
 *.mem
+*.sh
