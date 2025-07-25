@@ -10,7 +10,7 @@ import (
 )
 
 // RenderTable renders a table with serial number and footer showing total count.
-func RenderTable(output *os.File, header []string, rows [][]string) {
+func RenderTable(output *os.File, header []string, rows [][]string, footer bool) {
 	// Add serial number column
 	updatedHeader := append([]string{"ID"}, header...)
 
@@ -33,11 +33,12 @@ func RenderTable(output *os.File, header []string, rows [][]string) {
 	table.Header(updatedHeader)
 	table.Bulk(updatedRows)
 
-	// Footer
-	// footer := make([]string, len(updatedHeader))
-	// footer[len(updatedHeader)-2] = "Count"
-	// footer[len(updatedHeader)-1] = strconv.Itoa(len(rows))
-	// table.Footer(footer)
+	if footer {
+		footer := make([]string, len(updatedHeader))
+		footer[len(updatedHeader)-2] = "Count"
+		footer[len(updatedHeader)-1] = strconv.Itoa(len(rows))
+		table.Footer(footer)
+	}
 
 	table.Render()
 }

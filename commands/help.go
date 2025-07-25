@@ -26,5 +26,5 @@ func Help() {
 		{"QUIT", "Exit the MemoraDB shell"},
 	}
 
-	table.RenderTable(os.Stdout, header, rows)
+	table.RenderTable(os.Stdout, header, rows, false)
 }
