@@ -8,6 +8,7 @@ import (
 	"syscall"
 
 	"github.com/chzyer/readline"
+	"github.com/mmycin/memoradb/commands"
 )
 
 // StartShellSession runs the interactive shell session.
@@ -49,19 +50,21 @@ func StartShellSession() {
 		command := strings.TrimSuffix(line, ";")
 		command = strings.TrimSpace(command)
 
+		// Handle quit commands
 		if strings.EqualFold(command, "quit") || strings.EqualFold(command, ".quit") {
 			Terminate()
 		}
 
+		// Handle shell modes
 		if strings.EqualFold(command, "mode default") {
 			fmt.Println("Default mode set.")
-			rl.SetPrompt("memora> ")  // Reset prompt to default
+			rl.SetPrompt("memora> ") // Reset prompt to default
 			continue
 		}
 
 		if strings.EqualFold(command, "mode script") {
 			fmt.Println("Script mode set. Type Lua commands. Use `exit` to leave.")
-			rl.SetPrompt("(script) memora> ")  // Change prompt for script mode
+			rl.SetPrompt("(script) memora> ") // Change prompt for script mode
 			for {
 				scriptLine, err := rl.Readline()
 				if err == readline.ErrInterrupt {
@@ -81,13 +84,28 @@ func StartShellSession() {
 
 				LuaShell(scriptLine)
 			}
-			// After script mode ends, restore prompt
-			rl.SetPrompt("memora> ")
+			rl.SetPrompt("memora> ") // Restore prompt after script mode ends
 			continue
 		}
 
-		// Evaluate non-script commands (outside Lua)
-		Eval(command)
+		// Evaluate non-script commands with suggestion for unknown commands
+		found := false
+		for _, cmd := range commands.Commands {
+			if strings.EqualFold(command, cmd.Name) {
+				Eval(command)
+				found = true
+				break
+			}
+		}
+
+		if !found {
+			suggestion := SuggestCommand(command)
+			if suggestion != "" {
+				fmt.Printf("Command not recognized. Did you mean '%s'?\n", suggestion)
+			} else {
+				fmt.Println("Command not recognized.")
+			}
+		}
 	}
 }
 
