@@ -10,6 +10,7 @@ import (
 	"github.com/chzyer/readline"
 	"github.com/mmycin/memoradb/commands"
 	"github.com/mmycin/memoradb/utils"
+	"github.com/mmycin/memoradb/shell/autocomplete"
 )
 
 // StartShellSession runs the interactive shell session.
@@ -20,7 +21,7 @@ func StartShellSession() {
 	rl, err := readline.NewEx(&readline.Config{
 		Prompt:          "memora > ",
 		HistoryFile:     ".data/" + utils.Encode(".history"),
-		AutoComplete:    &Completer{},
+		AutoComplete:    &autocomplete.DefaultCompleter{},
 		InterruptPrompt: "^C",
 	})
 	if err != nil {
@@ -48,10 +49,10 @@ func StartShellSession() {
 			continue
 		}
 
-		if !strings.HasSuffix(line, ";") {
-			fmt.Println("Error: missing semicolon at the end of the line")
-			continue
-		}
+		// if !strings.HasSuffix(line, ";") {
+		// 	fmt.Println("Error: missing semicolon at the end of the line")
+		// 	continue
+		// }
 
 		command := strings.TrimSuffix(line, ";")
 		command = strings.TrimSpace(command)
@@ -71,6 +72,7 @@ func StartShellSession() {
 		if strings.EqualFold(command, "mode script") {
 			fmt.Println("Script mode set. Type Lua commands. Use `exit` to leave.")
 			rl.SetPrompt("(script) memora> ") // Change prompt for script mode
+			rl.Config.AutoComplete = &autocomplete.LuaCompleter{}
 			for {
 				scriptLine, _ := rl.Readline()
 				
