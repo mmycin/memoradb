@@ -1,4 +1,4 @@
-package shell
+package services
 
 import (
 	"fmt"
@@ -10,7 +10,11 @@ import (
 	"github.com/mmycin/memoradb/utils"
 )
 
-func useStore(name string) {
+var storeDir = "./.data/" + utils.Encode(".store")
+var storeName string
+var isStoreSelected bool
+
+func UseStore(name string) {
 	encoded := utils.Encode(name)
 	storePath := storeDir + "/" + encoded
 	if _, err := os.Stat(storePath); os.IsNotExist(err) {
@@ -22,7 +26,7 @@ func useStore(name string) {
 	fmt.Printf("Using store: %s\n", name)
 }
 
-func createStore(name string) {
+func CreateStore(name string) {
 	encoded := utils.Encode(name)
 	storePath := storeDir + "/" + encoded
 	if err := os.MkdirAll(storeDir, 0755); err != nil {
@@ -42,7 +46,7 @@ func createStore(name string) {
 	fmt.Printf("Created store: %s\n", name)
 }
 
-func dropStore(name string) {
+func DropStore(name string) {
 	encoded := utils.Encode(name)
 	storePath := storeDir + "/" + encoded
 	if _, err := os.Stat(storePath); os.IsNotExist(err) {
@@ -56,7 +60,7 @@ func dropStore(name string) {
 	fmt.Printf("Deleted store: %s\n", name)
 }
 
-func getKeyValue(rest []string) {
+func GetKeyValue(rest []string) {
 	if storeName == "" || !isStoreSelected {
 		fmt.Println("Error: no store selected")
 		return
@@ -76,7 +80,7 @@ func getKeyValue(rest []string) {
 	fmt.Println(val)
 }
 
-func getAllKeys() {
+func GetAllKeys() {
 	if storeName == "" || !isStoreSelected {
 		fmt.Println("Error: no store selected")
 		return
@@ -101,7 +105,7 @@ func getAllKeys() {
 	table.RenderTable(os.Stdout, []string{"Key", "Value"}, rows, false)
 }
 
-func setKeyValue(rest []string) {
+func SetKeyValue(rest []string) {
 	if storeName == "" || !isStoreSelected {
 		fmt.Println("Error: no store selected")
 		return
@@ -120,7 +124,7 @@ func setKeyValue(rest []string) {
 	// fmt.Printf("Key '%s' set successfully.\n", key)
 }
 
-func updateKeyValue(rest []string) {
+func UpdateKeyValue(rest []string) {
 	if storeName == "" || !isStoreSelected {
 		fmt.Println("Error: no store selected")
 		return
@@ -140,7 +144,7 @@ func updateKeyValue(rest []string) {
 	}
 }
 
-func renameKey(rest []string) {
+func RenameKey(rest []string) {
 	if storeName == "" || !isStoreSelected {
 		fmt.Println("Error: no store selected")
 		return
@@ -160,7 +164,7 @@ func renameKey(rest []string) {
 	}
 }
 
-func deleteKey(key string) {
+func DeleteKey(key string) {
 	if storeName == "" || !isStoreSelected {
 		fmt.Println("Error: no store selected")
 		return
@@ -176,7 +180,7 @@ func deleteKey(key string) {
 	}
 }
 
-func showStores() {
+func ShowStores() {
 	info, err := os.Stat(storeDir)
 	if err != nil || !info.IsDir() {
 		table.RenderTable(os.Stdout, []string{"Store"}, [][]string{{"NULL"}}, false)
@@ -202,7 +206,7 @@ func showStores() {
 	table.RenderTable(os.Stdout, []string{"Store"}, data, false)
 }
 
-func renameStore(rest []string) {
+func RenameStore(rest []string) {
 	oldName := rest[1]
 	newName := rest[2]
 	
@@ -211,4 +215,9 @@ func renameStore(rest []string) {
 		return
 	}
 	fmt.Printf("Store renamed successfully.\n")
+}
+
+func Unuse() {
+	storeName = ""
+	isStoreSelected = false
 }

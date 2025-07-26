@@ -4,10 +4,11 @@ import (
 	"fmt"
 
 	"strings"
-	
-	"github.com/fatih/color"    // for colored output, optional
+
+	"github.com/fatih/color" 
 	"github.com/mmycin/memoradb/commands"
-	"github.com/yuin/gopher-lua"
+	"github.com/mmycin/memoradb/services"
+	lua "github.com/yuin/gopher-lua"
 )
 
 var Lua *lua.LState = lua.NewState()
@@ -25,106 +26,104 @@ func InitLua() {
 	}))
 
 	Lua.SetGlobal("change_password", Lua.NewFunction(func(L *lua.LState) int {
-		changePassword()
+		services.ChangePassword()
 		return 0
 	}))
 
 	Lua.SetGlobal("change_username", Lua.NewFunction(func(L *lua.LState) int {
 		username := L.ToString(1)
-		changeUsername(username)
+		services.ChangeUsername(username)
 		return 0
 	}))
 
 	Lua.SetGlobal("show_stores", Lua.NewFunction(func(L *lua.LState) int {
-		showStores()
+		services.ShowStores()
 		return 0
 	}))
 
 	Lua.SetGlobal("show_user", Lua.NewFunction(func(L *lua.LState) int {
-		showUser()
+		services.ShowUser()
 		return 0
 	}))
 
 	Lua.SetGlobal("use", Lua.NewFunction(func(L *lua.LState) int {
 		store := L.ToString(1)
-		useStore(store)
+		services.UseStore(store)
 		return 0
 	}))
 
 	Lua.SetGlobal("use_store", Lua.NewFunction(func(L *lua.LState) int {
 		store := L.ToString(1)
-		useStore(store)
+		services.UseStore(store)
 		return 0
 	}))
 
 	Lua.SetGlobal("unuse", Lua.NewFunction(func(L *lua.LState) int {
-		storeName = ""
-		isStoreSelected = false
+		services.Unuse()
 		fmt.Println("Store unselected.")
 		return 0
 	}))
 
 	Lua.SetGlobal("unuse_store", Lua.NewFunction(func(L *lua.LState) int {
-		storeName = ""
-		isStoreSelected = false
+		services.Unuse()
 		fmt.Println("Store unselected.")
 		return 0
 	}))
 
 	Lua.SetGlobal("create_store", Lua.NewFunction(func(L *lua.LState) int {
 		store := L.ToString(1)
-		createStore(store)
+		services.CreateStore(store)
 		return 0
 	}))
 
 	Lua.SetGlobal("drop_store", Lua.NewFunction(func(L *lua.LState) int {
 		store := L.ToString(1)
-		dropStore(store)
+		services.DropStore(store)
 		return 0
 	}))
 
 	Lua.SetGlobal("set", Lua.NewFunction(func(L *lua.LState) int {
 		key := L.ToString(1)
 		value := L.ToString(2)
-		setKeyValue([]string{key, value})
+		services.SetKeyValue([]string{key, value})
 		return 0
 	}))
 
 	Lua.SetGlobal("get", Lua.NewFunction(func(L *lua.LState) int {
 		key := L.ToString(1)
-		getKeyValue([]string{key})
+		services.GetKeyValue([]string{key})
 		return 0
 	}))
 
 	Lua.SetGlobal("update", Lua.NewFunction(func(L *lua.LState) int {
 		key := L.ToString(1)
 		value := L.ToString(2)
-		updateKeyValue([]string{key, value})
+		services.UpdateKeyValue([]string{key, value})
 		return 0
 	}))
 
 	Lua.SetGlobal("rename_store", Lua.NewFunction(func(L *lua.LState) int {
 		oldName := L.ToString(1)
 		newName := L.ToString(2)
-		renameStore([]string{"store", oldName, newName})
+		services.RenameStore([]string{"store", oldName, newName})
 		return 0
 	}))
 
 	Lua.SetGlobal("rename_key", Lua.NewFunction(func(L *lua.LState) int {
 		oldKey := L.ToString(1)
 		newKey := L.ToString(2)
-		renameKey([]string{"key", oldKey, newKey})
+		services.RenameKey([]string{"key", oldKey, newKey})
 		return 0
 	}))
 
 	Lua.SetGlobal("delete_key", Lua.NewFunction(func(L *lua.LState) int {
 		key := L.ToString(1)
-		deleteKey(key)
+		services.DeleteKey(key)
 		return 0
 	}))
 
 	Lua.SetGlobal("list_all", Lua.NewFunction(func(L *lua.LState) int {
-		getAllKeys() // empty rest slice
+		services.GetAllKeys() // empty rest slice
 		return 0
 	}))
 }

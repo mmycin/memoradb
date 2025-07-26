@@ -1,4 +1,4 @@
-package shell
+package services
 
 import (
 	"fmt"
@@ -10,7 +10,7 @@ import (
 	"golang.org/x/term"
 )
 
-func showUser() {
+func ShowUser() {
 	base := utils.Encode(".mem")
 	userDir := "./.data/" + base + "/"
 
@@ -38,7 +38,7 @@ func showUser() {
 	fmt.Println("Username:", user.Username)
 }
 
-func changePassword() {
+func ChangePassword() {
 	fmt.Print("Enter Old password: ")
 	byteOldPassword, _ := term.ReadPassword(int(os.Stdin.Fd()))
 	fmt.Println()
@@ -76,7 +76,7 @@ func changePassword() {
 	}
 }
 
-func changeUsername(username string) {
+func ChangeUsername(username string) {
 	username = strings.TrimSpace(username)
 	if username == "" {
 		fmt.Println("Error: empty username")

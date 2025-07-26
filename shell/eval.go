@@ -5,12 +5,10 @@ import (
 	"strings"
 
 	"github.com/mmycin/memoradb/commands"
-	"github.com/mmycin/memoradb/utils"
+	"github.com/mmycin/memoradb/services"
 )
 
-var storeDir = "./.data/" + utils.Encode(".store")
-var storeName string
-var isStoreSelected bool
+
 
 func Eval(command string) {
 	switch command {
@@ -31,88 +29,87 @@ func EvalMulti(commands []string) {
 	switch root {
 	case "change":
 		if len(rest) == 1 && strings.EqualFold(strings.ToLower(rest[0]), "password") {
-			changePassword()
+			services.ChangePassword()
 		} else if len(rest) == 2 && strings.EqualFold(strings.ToLower(rest[0]), "username") {
-			changeUsername(rest[1])
+			services.ChangeUsername(rest[1])
 		} else {
 			fmt.Println("Error: unknown command")
 		}
 
 	case "show":
 		if strings.EqualFold(strings.ToLower(restStr), "stores") {
-			showStores()
+			services.ShowStores()
 		} else if strings.EqualFold(strings.ToLower(restStr), "user") {
-			showUser()
+			services.ShowUser()
 		} else {
 			fmt.Println("Error: unknown command")
 		}
 
 	case "use":
 		if len(rest) == 1 {
-			useStore(rest[0])
+			services.UseStore(rest[0])
 		} else {
 			fmt.Println("Error: missing store name")
 		}
 
 	case "unuse":
-		storeName = ""
-		isStoreSelected = false
+		services.Unuse()
 		fmt.Println("Store unselected.")
 
 	case "create":
 		if len(rest) == 2 && strings.EqualFold(strings.ToLower(rest[0]), "store") {
-			createStore(rest[1])
+			services.CreateStore(rest[1])
 		} else {
 			fmt.Println("Error: unknown or incomplete command")
 		}
 
 	case "drop":
 		if len(rest) == 2 && strings.EqualFold(strings.ToLower(rest[0]), "store") {
-			dropStore(rest[1])
+			services.DropStore(rest[1])
 		} else {
 			fmt.Println("Error: unknown or incomplete command")
 		}
 
 	case "set":
 		if len(rest) >= 2 {
-			setKeyValue(rest)
+			services.SetKeyValue(rest)
 		} else {
 			fmt.Println("Error: missing key or value")
 		}
 
 	case "get":
 		if len(rest) == 1 {
-			getKeyValue(rest)
+			services.GetKeyValue(rest)
 		} else {
 			fmt.Println("Error: unknown or incomplete command")
 		}
 
 	case "update":
 		if len(rest) == 2 {
-			updateKeyValue(rest)
+			services.UpdateKeyValue(rest)
 		} else {
 			fmt.Println("Error: unknown or incomplete command")
 		}
 	
 	case "rename":
 		if len(rest) == 3 && strings.EqualFold(strings.ToLower(rest[0]), "store") {
-			renameStore(rest)
+			services.RenameStore(rest)
 		} else if len(rest) == 3 && strings.EqualFold(strings.ToLower(rest[0]), "key") {
-			renameKey(rest)
+			services.RenameKey(rest)
 		} else {
 			fmt.Println("Error: unknown or incomplete command")
 		}
 
 	case "delete":
 		if len(rest) == 1 {
-			deleteKey(rest[0])
+			services.DeleteKey(rest[0])
 		} else {
 			fmt.Println("Error: unknown or incomplete command")
 		}
 	
 	case "list":
 		if len(rest) == 1  && strings.EqualFold(strings.ToLower(rest[0]), "all") {
-			getAllKeys()
+			services.GetAllKeys()
 		} else {
 			fmt.Println("Error: unknown command")
 		}
