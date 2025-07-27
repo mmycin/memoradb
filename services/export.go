@@ -6,6 +6,12 @@ import (
 )
 
 func ExportToCSV(name string) error {
+	if storeName == "MEMORY" {
+		if err := exports.ExportToCSV(name, data); err != nil {
+			return err
+		}
+		return nil
+	}
 	st, err := store.NewStore(storeName)
 	if err != nil {
 		return err
@@ -20,6 +26,12 @@ func ExportToCSV(name string) error {
 }
 
 func ExportToJSON(name string) error {
+	if storeName == "MEMORY" {
+		if err := exports.ExportToJSON(name, data); err != nil {
+			return err
+		}
+		return nil
+	}
 	st, err := store.NewStore(storeName)
 	if err != nil {
 		return err
@@ -34,6 +46,12 @@ func ExportToJSON(name string) error {
 }
 
 func ExportToMarkdown(name string) error {
+	if storeName == "MEMORY" {
+		if err := exports.ExportToMarkdown(name, data); err != nil {
+			return err
+		}
+		return nil
+	}
 	st, err := store.NewStore(storeName)
 	if err != nil {
 		return err
@@ -48,6 +66,12 @@ func ExportToMarkdown(name string) error {
 }
 
 func ExportToYAML(name string) error {
+	if storeName == "MEMORY" {
+		if err := exports.ExportToYAML(name, data); err != nil {
+			return err
+		}
+		return nil
+	}
 	st, err := store.NewStore(storeName)
 	if err != nil {
 		return err
@@ -62,6 +86,12 @@ func ExportToYAML(name string) error {
 }
 
 func ExportToHTMLTable(name string) error {
+	if storeName == "MEMORY" {
+		if err := exports.ExportToHTMLTable(name, data); err != nil {
+			return err
+		}
+		return nil
+	}
 	st, err := store.NewStore(storeName)
 	if err != nil {
 		return err
@@ -76,6 +106,12 @@ func ExportToHTMLTable(name string) error {
 }
 
 func ExportToSQLite(name string) error {
+	if storeName == "MEMORY" {
+		if err := exports.ExportBodyToSQLite(name, data); err != nil {
+			return err
+		}
+		return nil
+	}
 	st, err := store.NewStore(storeName)
 	if err != nil {
 		return err

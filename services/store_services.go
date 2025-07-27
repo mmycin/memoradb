@@ -81,7 +81,7 @@ func GetKeyValue(rest []string) {
 	var key string = rest[0]
 	var isShowTable bool
 
-	splitKey := strings.Split(key, ":")
+	splitKey := strings.Split(key, "::")
 	if len(splitKey) > 1 && splitKey[1] == "table" {
 		key = splitKey[0]
 		isShowTable = true
