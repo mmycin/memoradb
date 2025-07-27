@@ -65,7 +65,16 @@ func GetKeyValue(rest []string) {
 		fmt.Println("Error: no store selected")
 		return
 	}
-	key := rest[0]
+
+	var key	string = rest[0]
+	var isShowTable bool
+
+	splitKey := strings.Split(key, ":")
+	if len(splitKey) > 1 && splitKey[1] == "table" {
+		key = splitKey[0]
+		isShowTable = true
+	} 
+
 	st, err := store.NewStore(storeName)
 	if err != nil {
 		fmt.Printf("Error accessing store: %v\n", err)
@@ -77,7 +86,16 @@ func GetKeyValue(rest []string) {
 		fmt.Println("Null")
 		return
 	}
-	fmt.Println(val)
+	
+	if isShowTable{
+		utils.ShowJsonAsTable(val)
+		return
+	} else if utils.IsValidJson(val) {
+		utils.ShowJson(val)
+		return
+	} else {
+		fmt.Println(val)
+	}
 }
 
 func GetAllKeys() {
@@ -99,10 +117,14 @@ func GetAllKeys() {
 	}
 
 	for _, kv := range keys {
-		rows = append(rows, []string{kv.Key, kv.Value})
+		if utils.IsValidJson(kv.Value) {
+			rows = append(rows, []string{kv.Key, "[JSON]"})
+		} else {
+			rows = append(rows, []string{kv.Key, kv.Value})
+		}
 	}
 
-	table.RenderTable(os.Stdout, []string{"Key", "Value"}, rows, false)
+	table.RenderTable(os.Stdout, []string{"Key", "Value"}, rows, "", false)
 }
 
 func SetKeyValue(rest []string) {
@@ -183,7 +205,7 @@ func DeleteKey(key string) {
 func ShowStores() {
 	info, err := os.Stat(storeDir)
 	if err != nil || !info.IsDir() {
-		table.RenderTable(os.Stdout, []string{"Store"}, [][]string{{"NULL"}}, false)
+		table.RenderTable(os.Stdout, []string{"Store"}, [][]string{{"NULL"}}, "", false)
 		return
 	}
 
@@ -203,7 +225,7 @@ func ShowStores() {
 	if len(data) == 0 {
 		data = [][]string{{"NULL"}}
 	}
-	table.RenderTable(os.Stdout, []string{"Store"}, data, false)
+	table.RenderTable(os.Stdout, []string{"Store"}, data, "", false)
 }
 
 func RenameStore(rest []string) {

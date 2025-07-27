@@ -6,6 +6,8 @@ package main
 
 import "github.com/mmycin/memoradb/cmd"
 
+func init() {}
+
 func main() {
 	cmd.Execute()
 }

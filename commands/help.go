@@ -13,5 +13,5 @@ func Help() {
         result[i] = []string{cmd.Name, cmd.Help}
     }
 
-	table.RenderTable(os.Stdout, header, result, false)
+	table.RenderTable(os.Stdout, header, result, "", false)
 }

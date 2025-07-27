@@ -74,7 +74,6 @@ func (s *Store) Delete(key string) error {
 	return nil
 }
 
-
 // UpdateKey updates a key's value.
 func (s *Store) UpdateKey(key, newValue string) error {
 	s.mu.Lock()
