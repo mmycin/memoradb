@@ -22,8 +22,17 @@ func StartShellSession() {
 	rl, err := readline.NewEx(&readline.Config{
 		Prompt:          "memora > ",
 		HistoryFile:     ".data/" + utils.Encode(".history"),
+		HistoryLimit:    300,
+		HistorySearchFold: false,
 		AutoComplete:    &autocomplete.DefaultCompleter{},
 		InterruptPrompt: "^C",
+		EOFPrompt:       "exit",
+		VimMode: false,
+		FuncIsTerminal: func() bool {
+			return true
+		},
+
+		UniqueEditLine: true,
 	})
 	if err != nil {
 		panic(err)

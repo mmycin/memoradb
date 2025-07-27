@@ -162,7 +162,7 @@ func PrintIntroInstant() {
     fmt.Println()
     
     // Centered tagline
-    tagline := "⚡ Lightning-fast in-memory key-value database ⚡"
+    tagline := "⚡ Lightning-fast key-value database ⚡"
     taglinePadding := strings.Repeat(" ", (80-len(tagline))/2)
     color.New(color.FgYellow, color.OpBold).Println(taglinePadding + tagline)
     
