@@ -100,7 +100,6 @@ func GetKeyValue(rest []string) {
 		utils.ShowJson(val)
 		return
 	} else {
-		fmt.Println(storeName)
 		fmt.Println(val)
 	}
 }

@@ -130,6 +130,29 @@ func EvalMulti(commands []string) {
 			fmt.Println("Error: unknown command")
 		}
 
+	case "export":
+		if len(rest) == 2 && strings.EqualFold(strings.ToLower(rest[0]), "csv") {
+			services.ExportToCSV(rest[1])
+			fmt.Println("OK")
+		} else if len(rest) == 2 && strings.EqualFold(strings.ToLower(rest[0]), "json") {
+			services.ExportToJSON(rest[1])
+			fmt.Println("OK")
+		} else if len(rest) == 2 && strings.EqualFold(strings.ToLower(rest[0]), "markdown") {
+			services.ExportToMarkdown(rest[1])
+			fmt.Println("OK")
+		} else if len(rest) == 2 && strings.EqualFold(strings.ToLower(rest[0]), "yaml") {
+			services.ExportToYAML(rest[1])
+			fmt.Println("OK")
+		} else if len(rest) == 2 && strings.EqualFold(strings.ToLower(rest[0]), "html") {
+			services.ExportToHTMLTable(rest[1])
+			fmt.Println("OK")
+		} else if len(rest) == 2 && strings.EqualFold(strings.ToLower(rest[0]), "sqlite") {
+			services.ExportToSQLite(rest[1])
+			fmt.Println("OK")
+		} else {
+			fmt.Println("Error: unknown command")
+		}
+
 	default:
 		fmt.Println("Error: unknown command")
 	}

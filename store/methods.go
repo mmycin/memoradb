@@ -38,19 +38,19 @@ func (s *Store) Set(key, value string) error {
 		}
 	}
 
-	s.data.Body = append(s.data.Body, body{Key: encodedKey, Value: encodedValue})
+	s.data.Body = append(s.data.Body, Body{Key: encodedKey, Value: encodedValue})
 	s.data.Count++
 	return s.saveNoLock()
 }
 
 // All returns all key-value pairs (decoded).
-func (s *Store) All() []body {
+func (s *Store) All() []Body {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 
-	cpy := make([]body, len(s.data.Body))
+	cpy := make([]Body, len(s.data.Body))
 	for i, e := range s.data.Body {
-		cpy[i] = body{
+		cpy[i] = Body{
 			Key:   utils.Decode(e.Key),
 			Value: utils.Decode(e.Value),
 		}

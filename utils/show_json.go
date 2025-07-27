@@ -38,7 +38,17 @@ func IsValidJson(data string) bool {
 
 	var js any
 	err := json.Unmarshal([]byte(data), &js)
-	return err == nil
+	if err != nil {
+		return false
+	}
+
+	// Reject raw JSON values like numbers, strings, booleans, or null
+	switch js.(type) {
+	case map[string]any, []any:
+		return true
+	default:
+		return false
+	}
 }
 
 func JSONToTable(jsonStr string) ([]string, [][]string, error) {

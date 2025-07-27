@@ -25,7 +25,7 @@ func (s *Store) load() error {
 	}
 
 	if fi.Size() == 0 {
-		s.data = Data{Count: 0, Body: []body{}}
+		s.data = Data{Count: 0, Body: []Body{}}
 		return nil
 	}
 
@@ -43,7 +43,7 @@ func (s *Store) load() error {
 	}
 
 	s.data.Count = count
-	s.data.Body = make([]body, 0, count)
+	s.data.Body = make([]Body, 0, count)
 
 	for i := int32(0); i < count; i++ {
 		var keyLen, valLen int32
@@ -64,7 +64,7 @@ func (s *Store) load() error {
 			return err
 		}
 
-		s.data.Body = append(s.data.Body, body{
+		s.data.Body = append(s.data.Body, Body{
 			Key:   string(keyBytes),
 			Value: string(valBytes),
 		})

@@ -131,6 +131,48 @@ func InitLua() {
 		services.GetAllKeys() // empty rest slice
 		return 0
 	}))
+
+	Lua.SetGlobal("export_csv", Lua.NewFunction(func(L *lua.LState) int {
+		fileName := L.ToString(1)
+		services.ExportToCSV(fileName)
+		fmt.Println("OK")
+		return 0
+	}))
+
+	Lua.SetGlobal("export_json", Lua.NewFunction(func(L *lua.LState) int {
+		fileName := L.ToString(1)
+		services.ExportToJSON(fileName)
+		fmt.Println("OK")
+		return 0
+	}))
+
+	Lua.SetGlobal("export_markdown", Lua.NewFunction(func(L *lua.LState) int {
+		fileName := L.ToString(1)	
+		services.ExportToMarkdown(fileName)
+		fmt.Println("OK")
+		return 0
+	}))
+
+	Lua.SetGlobal("export_yaml", Lua.NewFunction(func(L *lua.LState) int {
+		fileName := L.ToString(1)
+		services.ExportToYAML(fileName)
+		fmt.Println("OK")
+		return 0
+	}))
+
+	Lua.SetGlobal("export_html", Lua.NewFunction(func(L *lua.LState) int {
+		fileName := L.ToString(1)
+		services.ExportToHTMLTable(fileName)
+		fmt.Println("OK")
+		return 0
+	}))
+
+	Lua.SetGlobal("export_sqlite", Lua.NewFunction(func(L *lua.LState) int {
+		fileName := L.ToString(1)
+		services.ExportToSQLite(fileName)
+		fmt.Println("OK")
+		return 0
+	}))
 }
 
 

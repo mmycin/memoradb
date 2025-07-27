@@ -7,14 +7,14 @@ import (
 )
 
 
-type body struct {
+type Body struct {
 	Key   string
 	Value string
 }
 
 type Data struct {
 	Count int32
-	Body  []body
+	Body  []Body
 }
 
 type Store struct {
@@ -30,7 +30,7 @@ func (s *Store) Validate() error {
 	)
 }
 
-func (b *body) Validate() error {
+func (b *Body) Validate() error {
 	return validation.ValidateStruct(b,
 		validation.Field(&b.Key, validation.Required, validation.Length(1, 100)),
 		validation.Field(&b.Value, validation.Required, validation.Length(1, 1000)),

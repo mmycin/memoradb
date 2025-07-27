@@ -21,4 +21,10 @@ var Commands = []Command{
 	{"QUIT", "Exit the MemoraDB shell"},
 	{"MODE DEFAULT", "Set the default Shell Mode"},
 	{"MODE SCRIPT", "Set the shell to run Lua scripts"},
+	{"EXPORT CSV", "Export all data to a CSV file"},
+	{"EXPORT JSON", "Export all data to a JSON file"},
+	{"EXPORT MARKDOWN", "Export all data to a Markdown file"},
+	{"EXPORT YAML", "Export all data to a YAML file"},
+	{"EXPORT HTML", "Export all data to an HTML table"},
+	{"EXPORT SQLITE", "Export all data to a SQLite database"},
 }

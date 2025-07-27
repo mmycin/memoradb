@@ -122,6 +122,7 @@ func (c *DefaultCompleter) getSecondLevelCompletion(firstCmd, secondArg string) 
 		"RENAME": {"STORE", "KEY"},
 		"DELETE": {"KEY"},
 		"UNUSE":  {"STORE"},
+		"EXPORT": {"CSV", "JSON", "MARKDOWN", "YAML", "HTML", "SQLITE"},
 	}
 	
 	if options, exists := subCmds[firstCmd]; exists {

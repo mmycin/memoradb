@@ -11,11 +11,13 @@ require (
 	github.com/go-ozzo/ozzo-validation/v4 v4.3.0
 	github.com/gookit/color v1.5.4
 	github.com/magefile/mage v1.15.0
+	github.com/mattn/go-sqlite3 v1.14.29
 	github.com/olekukonko/tablewriter v1.0.8
 	github.com/spf13/cobra v1.9.1
 	github.com/tidwall/pretty v1.2.1
 	github.com/yuin/gopher-lua v1.1.1
 	golang.org/x/term v0.33.0
+	gopkg.in/yaml.v2 v2.2.2
 )
 
 require (
