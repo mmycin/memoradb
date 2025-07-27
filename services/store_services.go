@@ -10,9 +10,11 @@ import (
 	"github.com/mmycin/memoradb/utils"
 )
 
-var storeDir = "./.data/" + utils.Encode(".store")
-var storeName string
-var isStoreSelected bool
+var (
+	storeDir string = "./.data/" + utils.Encode(".store")
+	storeName string
+	isStoreSelected bool
+)
 
 func UseStore(name string) {
 	encoded := utils.Encode(name)
@@ -23,7 +25,15 @@ func UseStore(name string) {
 	}
 	storeName = storePath
 	isStoreSelected = true
-	fmt.Printf("Using store: %s\n", name)
+	fmt.Println("OK")
+
+}
+
+func Unuse() {
+	storeName = ""
+	isStoreSelected = false
+	fmt.Println("OK")
+
 }
 
 func CreateStore(name string) {
@@ -66,14 +76,14 @@ func GetKeyValue(rest []string) {
 		return
 	}
 
-	var key	string = rest[0]
+	var key string = rest[0]
 	var isShowTable bool
 
 	splitKey := strings.Split(key, ":")
 	if len(splitKey) > 1 && splitKey[1] == "table" {
 		key = splitKey[0]
 		isShowTable = true
-	} 
+	}
 
 	st, err := store.NewStore(storeName)
 	if err != nil {
@@ -81,13 +91,13 @@ func GetKeyValue(rest []string) {
 		return
 	}
 
-	val, found := st.Get(key); 
+	val, found := st.Get(key)
 	if !found {
 		fmt.Println("Null")
 		return
 	}
-	
-	if isShowTable{
+
+	if isShowTable {
 		utils.ShowJsonAsTable(val)
 		return
 	} else if utils.IsValidJson(val) {
@@ -143,7 +153,7 @@ func SetKeyValue(rest []string) {
 		fmt.Printf("Error setting key: %v\n", err)
 		return
 	}
-	// fmt.Printf("Key '%s' set successfully.\n", key)
+	fmt.Println("OK")
 }
 
 func UpdateKeyValue(rest []string) {
@@ -200,6 +210,7 @@ func DeleteKey(key string) {
 		fmt.Printf("Error deleting key: %v\n", err)
 		return
 	}
+	fmt.Println("OK")
 }
 
 func ShowStores() {
@@ -231,15 +242,10 @@ func ShowStores() {
 func RenameStore(rest []string) {
 	oldName := rest[1]
 	newName := rest[2]
-	
+
 	if err := store.RenameStore(oldName, newName); err != nil {
 		fmt.Printf("Error renaming store: %v\n", err)
 		return
 	}
-	fmt.Printf("Store renamed successfully.\n")
-}
-
-func Unuse() {
-	storeName = ""
-	isStoreSelected = false
+	fmt.Printf("OK\n")
 }

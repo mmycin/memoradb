@@ -13,6 +13,7 @@ require (
 	github.com/magefile/mage v1.15.0
 	github.com/olekukonko/tablewriter v1.0.8
 	github.com/spf13/cobra v1.9.1
+	github.com/tidwall/pretty v1.2.1
 	github.com/yuin/gopher-lua v1.1.1
 	golang.org/x/term v0.33.0
 )
@@ -26,7 +27,6 @@ require (
 	github.com/olekukonko/ll v0.0.8 // indirect
 	github.com/rivo/uniseg v0.2.0 // indirect
 	github.com/spf13/pflag v1.0.6 // indirect
-	github.com/tidwall/pretty v1.2.1 // indirect
 	github.com/xo/terminfo v0.0.0-20210125001918-ca9a967f8778 // indirect
 	golang.org/x/sys v0.34.0 // indirect
 )
