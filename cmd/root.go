@@ -23,7 +23,6 @@ var rootCmd = &cobra.Command{
 	Run: func(cmd *cobra.Command, args []string) {
 		isLoggedIn := authorization.Authorize()
 		if isLoggedIn {
-			services.CreateStore("MEMORY")
 			services.LoadDefaultStore()
 			utils.PrintIntro()
 			shell.StartShellSession()

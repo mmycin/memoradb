@@ -14,9 +14,16 @@ var (
 	storeDir string = "./.data/" + utils.Encode(".store")
 	storeName string
 	isStoreSelected bool
+	data []store.Body
 )
 
 func UseStore(name string) {
+	if name == "MEMORY" {
+		storeName = name
+		isStoreSelected = true
+		fmt.Println("OK")
+		return
+	}
 	encoded := utils.Encode(name)
 	storePath := storeDir + "/" + encoded
 	if _, err := os.Stat(storePath); os.IsNotExist(err) {
@@ -31,7 +38,6 @@ func UseStore(name string) {
 
 func Unuse() {
 	UseStore("MEMORY")
-	fmt.Println("OK")
 }
 
 func CreateStore(name string) {
@@ -81,6 +87,25 @@ func GetKeyValue(rest []string) {
 		isShowTable = true
 	}
 
+	if storeName == "MEMORY" {
+		for _, kv := range data {
+			if kv.Key == key {
+				if isShowTable {
+					utils.ShowJsonAsTable(kv.Value)
+					return
+				}
+				if utils.IsValidJson(kv.Value) {
+					utils.ShowJson(kv.Value)
+				} else {
+					fmt.Println(kv.Value)
+				}
+				return
+			}
+		}
+		fmt.Println("Null")
+		return
+	}
+
 	st, err := store.NewStore(storeName)
 	if err != nil {
 		fmt.Printf("Error accessing store: %v\n", err)
@@ -107,6 +132,20 @@ func GetKeyValue(rest []string) {
 func GetAllKeys() {
 	if storeName == "" || !isStoreSelected {
 		fmt.Println("Error: no store selected")
+		return
+	}
+
+	if storeName == "MEMORY" {
+		// utils.ShowJsonAsTable(data)
+		var rows [][]string
+		for _, kv := range data {
+			if utils.IsValidJson(kv.Value) {
+				rows = append(rows, []string{kv.Key, "[JSON]"})
+			} else {
+				rows = append(rows, []string{kv.Key, kv.Value})
+			}
+		}
+		table.RenderTable(os.Stdout, []string{"Key", "Value"}, rows, "", false)
 		return
 	}
 
@@ -140,6 +179,11 @@ func SetKeyValue(rest []string) {
 	}
 	key := rest[0]
 	value := strings.Join(rest[1:], " ")
+	if storeName == "MEMORY" {
+		data = append(data, store.Body{Key: key, Value: value})
+		fmt.Println("OK")
+		return
+	}
 	st, err := store.NewStore(storeName)
 	if err != nil {
 		fmt.Printf("Error accessing store: %v\n", err)
@@ -159,6 +203,16 @@ func UpdateKeyValue(rest []string) {
 	}
 	key := rest[0]
 	value := strings.Join(rest[1:], " ")
+	if storeName == "MEMORY" {
+		for i, kv := range data {
+			if kv.Key == key {
+				data[i].Value = value
+				return
+			}
+		}
+		fmt.Println("Null")
+		return
+	}
 	st, err := store.NewStore(storeName)
 	if err != nil {
 		fmt.Printf("Error accessing store: %v\n", err)
@@ -179,6 +233,15 @@ func RenameKey(rest []string) {
 	}
 	oldKey := rest[1]
 	newKey := rest[2]
+	if storeName == "MEMORY" {
+		for i, kv := range data {
+			if kv.Key == oldKey {
+				data[i].Key = newKey
+				return
+			}
+		}
+		return
+	}
 	st, err := store.NewStore(storeName)
 	if err != nil {
 		fmt.Printf("Error accessing store: %v\n", err)
@@ -195,6 +258,16 @@ func RenameKey(rest []string) {
 func DeleteKey(key string) {
 	if storeName == "" || !isStoreSelected {
 		fmt.Println("Error: no store selected")
+		return
+	}
+	if storeName == "MEMORY" {
+		for i, kv := range data {
+			if kv.Key == key {
+				data = append(data[:i], data[i+1:]...)
+				return
+			}
+		}
+		// Key not found
 		return
 	}
 	st, err := store.NewStore(storeName)
@@ -262,6 +335,10 @@ func LoadDefaultStore() {
 func ShowStore() {
 	if storeName == "" || !isStoreSelected {
 		fmt.Println("Null")
+		return
+	}
+	if storeName == "MEMORY" {
+		fmt.Println(storeName)
 		return
 	}
 	storeName = strings.Split(storeName, "/")[3]
