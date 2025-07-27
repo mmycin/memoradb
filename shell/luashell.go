@@ -24,6 +24,11 @@ func InitLua() {
 		commands.ClearScreen()
 		return 0
 	}))
+	
+	Lua.SetGlobal("ping", Lua.NewFunction(func(L *lua.LState) int {
+		fmt.Println("PONG")
+		return 0
+	}))
 
 	Lua.SetGlobal("change_password", Lua.NewFunction(func(L *lua.LState) int {
 		services.ChangePassword()

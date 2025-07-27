@@ -20,7 +20,7 @@ func (c *LuaCompleter) Do(line []rune, pos int) ([][]rune, int) {
 
 	// Lua functions available in the shell
 	luaFunctions := []string{
-		"help", "cls", "change_password", "change_username", "show_stores", 
+		"help", "ping", "cls", "change_password", "change_username", "show_stores", 
 		"show_user", "use", "use_store", "unuse", "unuse_store", "create_store", 
 		"drop_store", "set", "get", "update", "rename_store", "rename_key", 
 		"delete_key", "list_all",

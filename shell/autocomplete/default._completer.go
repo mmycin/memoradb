@@ -3,6 +3,8 @@ package autocomplete
 import (
 	"strings"
 	"unicode"
+
+	"github.com/mmycin/memoradb/commands"
 )
 
 type DefaultCompleter struct{}
@@ -19,10 +21,19 @@ func (c *DefaultCompleter) Do(line []rune, pos int) ([][]rune, int) {
 	fields := strings.Fields(trimmed)
 
 	// Enhanced command definitions with more comprehensive coverage
-	baseCmds := []string{
-		".HELP", "CLS", "GET", "SET", "UPDATE", "DELETE", "DROP",
-		"CHANGE", "CREATE", "USE", "LIST", "UNUSE", "SHOW", "QUIT", 
-		"EXIT", "MODE", "RENAME", "CLEAR",
+	baseCmdSet := make(map[string]struct{})
+
+	for _, cmd := range commands.Commands {
+		parts := strings.Fields(cmd.Name)
+		if len(parts) > 0 {
+			baseCmdSet[parts[0]] = struct{}{}
+		}
+	}
+
+	// Convert the set to a slice
+	var baseCmds []string
+	for cmd := range baseCmdSet {
+		baseCmds = append(baseCmds, cmd)
 	}
 
 	// Handle different completion scenarios

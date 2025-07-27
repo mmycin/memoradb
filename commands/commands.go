@@ -1,6 +1,7 @@
 package commands
 
 var Commands = []Command{
+	{"PING", "Check if the DB engine is running"},
 	{".HELP", "Show this help message"},
 	{"CLS", "Clear the screen"},
 	{"CURRENT STORE", "Show the current data store"},

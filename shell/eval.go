@@ -11,6 +11,8 @@ import (
 
 func Eval(command string) {
 	switch command {
+	case "ping":
+		fmt.Println("PONG")
 	case ".help":
 		commands.Help()
 	case "cls":

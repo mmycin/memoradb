@@ -20,13 +20,13 @@ func StartShellSession() {
 	InitLua()
 
 	rl, err := readline.NewEx(&readline.Config{
-		Prompt:          "memora > ",
-		HistoryFile:     ".data/" + utils.Encode(".history"),
-		HistoryLimit:    300,
+		Prompt:            "memora > ",
+		HistoryFile:       ".data/" + utils.Encode(".history"),
+		HistoryLimit:      300,
 		HistorySearchFold: false,
-		AutoComplete:    &autocomplete.DefaultCompleter{},
-		InterruptPrompt: "^C",
-		EOFPrompt:       "exit",
+		AutoComplete:      &autocomplete.DefaultCompleter{},
+		InterruptPrompt:   "^C",
+		EOFPrompt:         "exit",
 	})
 	if err != nil {
 		panic(err)
@@ -73,9 +73,20 @@ func StartShellSession() {
 			fmt.Println("Script mode set. Type Lua commands. Use `exit` to leave.")
 			rl.SetPrompt("(script) memora> ")
 			rl.Config.AutoComplete = &autocomplete.LuaCompleter{}
+			rl.Config.HistoryFile = utils.Encode(".data/" + utils.Encode(".lua_history"))
+			rl.Config.InterruptPrompt = "^C"
+			rl.Config.EOFPrompt = "exit"
 			for {
-				scriptLine, _ := rl.Readline()
-				
+				scriptLine, err := rl.Readline()
+				if err != nil {
+					break
+				}
+				go func() {
+					<-sigChan
+					fmt.Println("\nReceived interrupt signal.")
+					Terminate()
+				}()
+
 				scriptLine = strings.TrimSpace(scriptLine)
 				if scriptLine == "exit" {
 					break
@@ -108,7 +119,7 @@ func handleCommand(command string) {
 
 	// If not valid, try autocorrection
 	autocorrectResult := AutocorrectAdvanced(command)
-	
+
 	if autocorrectResult.Suggestion != "" {
 		handleAutocorrectSuggestion(command, autocorrectResult)
 	} else {
@@ -119,10 +130,10 @@ func handleCommand(command string) {
 // isValidCommand checks if a command exists (exact match, case-insensitive)
 func isValidCommand(input string) bool {
 	input = strings.ToUpper(strings.TrimSpace(input))
-	
+
 	for _, cmd := range commands.Commands {
 		cmdName := strings.ToUpper(cmd.Name)
-		
+
 		// Check for exact match or structural match
 		if input == cmdName || matchesCommandStructure(input, cmdName) {
 			return true
@@ -136,11 +147,11 @@ func executeValidCommand(command string) {
 	// Normalize the command to match against the command list
 	normalizedCommand := strings.ToUpper(strings.TrimSpace(command))
 	commandList := strings.Fields(command)
-	
+
 	// Find the exact command match from the Commands list
 	for _, cmd := range commands.Commands {
 		cmdName := strings.ToUpper(cmd.Name)
-		
+
 		// For commands with parameters, compare only the command structure
 		if matchesCommandStructure(normalizedCommand, cmdName) {
 			if len(commandList) > 1 {
@@ -151,7 +162,7 @@ func executeValidCommand(command string) {
 			return
 		}
 	}
-	
+
 	// Fallback to original logic if no exact match found
 	if len(commandList) > 1 {
 		EvalMulti(commandList)
@@ -164,22 +175,22 @@ func executeValidCommand(command string) {
 func matchesCommandStructure(userInput, commandTemplate string) bool {
 	userParts := strings.Fields(userInput)
 	templateParts := strings.Fields(commandTemplate)
-	
+
 	// Handle exact matches first
 	if userInput == commandTemplate {
 		return true
 	}
-	
+
 	// For commands like "GET key", "SET key = value", check if structure matches
 	if len(userParts) == 0 || len(templateParts) == 0 {
 		return false
 	}
-	
+
 	// Check if the command starts match
 	if userParts[0] != templateParts[0] {
 		return false
 	}
-	
+
 	// Handle different command patterns
 	switch templateParts[0] {
 	case "GET":
@@ -190,20 +201,20 @@ func matchesCommandStructure(userInput, commandTemplate string) bool {
 	case "DELETE", "DROP", "USE", "UNUSE":
 		return len(userParts) >= 2 && len(templateParts) >= 2
 	case "CREATE":
-		return len(userParts) >= 3 && len(templateParts) >= 3 && 
-			   strings.ToUpper(userParts[1]) == templateParts[1] // "STORE"
+		return len(userParts) >= 3 && len(templateParts) >= 3 &&
+			strings.ToUpper(userParts[1]) == templateParts[1] // "STORE"
 	case "CHANGE":
 		return len(userParts) >= 2 && len(templateParts) >= 2 &&
-			   (strings.ToUpper(userParts[1]) == "PASSWORD" || strings.ToUpper(userParts[1]) == "USERNAME")
+			(strings.ToUpper(userParts[1]) == "PASSWORD" || strings.ToUpper(userParts[1]) == "USERNAME")
 	case "SHOW":
 		return len(userParts) >= 2 && len(templateParts) >= 2 &&
-			   (strings.ToUpper(userParts[1]) == "STORES" || strings.ToUpper(userParts[1]) == "USER")
+			(strings.ToUpper(userParts[1]) == "STORES" || strings.ToUpper(userParts[1]) == "USER")
 	case "LIST":
 		return len(userParts) >= 2 && len(templateParts) >= 2 &&
-			   strings.ToUpper(userParts[1]) == "ALL"
+			strings.ToUpper(userParts[1]) == "ALL"
 	case "MODE":
 		return len(userParts) >= 2 && len(templateParts) >= 2 &&
-			   (strings.ToUpper(userParts[1]) == "DEFAULT" || strings.ToUpper(userParts[1]) == "SCRIPT")
+			(strings.ToUpper(userParts[1]) == "DEFAULT" || strings.ToUpper(userParts[1]) == "SCRIPT")
 	case ".HELP", "CLS", "QUIT":
 		return len(userParts) == 1 && len(templateParts) == 1
 	default:
@@ -227,13 +238,13 @@ func countParameterPlaceholders(templateParts []string) int {
 func isParameterPlaceholder(word string) bool {
 	placeholders := []string{"key", "value", "store_name", "="}
 	word = strings.ToLower(word)
-	
+
 	for _, placeholder := range placeholders {
 		if word == placeholder {
 			return true
 		}
 	}
-	
+
 	return false
 }
 
@@ -244,25 +255,25 @@ func handleAutocorrectSuggestion(originalCommand string, result AutocorrectResul
 	case result.Confidence == 0:
 		// Exact match (shouldn't happen here, but just in case)
 		executeValidCommand(result.Suggestion)
-		
+
 	case result.Confidence == 1:
 		// Very close match - execute with a gentle notification
-		fmt.Printf("%s (auto-corrected from '%s')\n", 
-			color.YellowString("→ %s", result.Suggestion), 
+		fmt.Printf("%s (auto-corrected from '%s')\n",
+			color.YellowString("→ %s", result.Suggestion),
 			originalCommand)
 		executeValidCommand(result.Suggestion)
-		
+
 	case result.Confidence <= 2:
 		// Close match - ask for confirmation or auto-execute based on context
 		if shouldAutoExecute(originalCommand, result.Suggestion) {
-			fmt.Printf("%s %s\n", 
-				color.GreenString("→ Did you mean:"), 
+			fmt.Printf("%s %s\n",
+				color.GreenString("→ Did you mean:"),
 				color.CyanString(result.Suggestion))
 			executeValidCommand(result.Suggestion)
 		} else {
 			promptForConfirmation(originalCommand, result)
 		}
-		
+
 	default:
 		// Less confident match - show suggestion without executing
 		showSuggestionOnly(originalCommand, result)
@@ -275,20 +286,20 @@ func shouldAutoExecute(original, suggestion string) bool {
 	// 1. It's a simple typo (1-2 character difference)
 	// 2. It's a case difference only
 	// 3. It's a common abbreviation expansion
-	
+
 	original = strings.ToLower(strings.TrimSpace(original))
 	suggestion = strings.ToLower(strings.TrimSpace(suggestion))
-	
+
 	// Case difference only
 	if strings.EqualFold(original, suggestion) {
 		return true
 	}
-	
+
 	// Very small edit distance
 	if len(original) > 3 && abs(len(original)-len(suggestion)) <= 1 {
 		return true
 	}
-	
+
 	// Common abbreviations (you can expand this list)
 	abbreviations := map[string]string{
 		"ls":   "list all",
@@ -299,11 +310,11 @@ func shouldAutoExecute(original, suggestion string) bool {
 		"cd":   "use",
 		"exit": "quit",
 	}
-	
+
 	if abbrev, exists := abbreviations[original]; exists && abbrev == suggestion {
 		return true
 	}
-	
+
 	return false
 }
 
@@ -311,28 +322,28 @@ func shouldAutoExecute(original, suggestion string) bool {
 func promptForConfirmation(original string, result AutocorrectResult) {
 	// For now, just show the suggestion
 	// In a more advanced implementation, you could pause for user input
-	fmt.Printf("%s '%s'? %s\n", 
-		color.YellowString("Command not recognized. Did you mean"), 
+	fmt.Printf("%s '%s'? %s\n",
+		color.YellowString("Command not recognized. Did you mean"),
 		color.CyanString(result.Suggestion),
 		color.WhiteString("(showing suggestion only)"))
-		
+
 	// Show multiple suggestions if available
 	showAlternativeSuggestions(original)
 }
 
 // showSuggestionOnly displays suggestion without executing
 func showSuggestionOnly(original string, result AutocorrectResult) {
-	fmt.Printf("%s '%s'\n", 
-		color.RedString("Command not recognized. Did you mean"), 
+	fmt.Printf("%s '%s'\n",
+		color.RedString("Command not recognized. Did you mean"),
 		color.CyanString(result.Suggestion))
-		
+
 	// Show additional context for multi-word commands
 	if result.IsMultiWord {
-		fmt.Printf("%s %s\n", 
-			color.WhiteString("Tip:"), 
+		fmt.Printf("%s %s\n",
+			color.WhiteString("Tip:"),
 			color.WhiteString("This is a multi-word command"))
 	}
-	
+
 	// Show multiple suggestions
 	showAlternativeSuggestions(original)
 }
@@ -340,13 +351,13 @@ func showSuggestionOnly(original string, result AutocorrectResult) {
 // showAlternativeSuggestions shows multiple possible suggestions
 func showAlternativeSuggestions(original string) {
 	alternatives := GetSimilarCommands(original, 3)
-	
+
 	if len(alternatives) > 1 {
 		fmt.Printf("%s\n", color.WhiteString("Other suggestions:"))
 		for i, alt := range alternatives[1:] { // Skip the first one as it's already shown
 			if i < 2 { // Limit to top 2 alternatives
-				fmt.Printf("  %s %s\n", 
-					color.WhiteString("•"), 
+				fmt.Printf("  %s %s\n",
+					color.WhiteString("•"),
 					color.CyanString(alt.Suggestion))
 			}
 		}
@@ -356,12 +367,12 @@ func showAlternativeSuggestions(original string) {
 // handleUnknownCommand deals with completely unrecognized commands
 func handleUnknownCommand(command string) {
 	fmt.Printf("%s '%s'\n", color.RedString("Command not recognized:"), command)
-	
+
 	// Show some helpful information
-	fmt.Printf("%s %s\n", 
-		color.WhiteString("Tip:"), 
+	fmt.Printf("%s %s\n",
+		color.WhiteString("Tip:"),
 		color.WhiteString("Type '.help' or 'help' to see available commands"))
-	
+
 	// Try to give contextual help based on the input
 	provideContextualHelp(command)
 }
@@ -369,25 +380,25 @@ func handleUnknownCommand(command string) {
 // provideContextualHelp gives context-specific help based on user input
 func provideContextualHelp(input string) {
 	input = strings.ToLower(input)
-	
+
 	helpMap := map[string]string{
-		"help":     "Try: '.help' or 'help'",
-		"list":     "Try: 'list all', 'list keys', or 'show stores'",
-		"show":     "Try: 'show user', 'show stores', or 'show current'",
-		"create":   "Try: 'create store <name>'",
-		"delete":   "Try: 'delete key <keyname>'",
-		"use":      "Try: 'use <storename>'",
-		"get":      "Try: 'get <keyname>'",
-		"set":      "Try: 'set <key> <value>'",
-		"update":   "Try: 'update <key> <value>'",
-		"change":   "Try: 'change username <name>' or 'change password'",
-		"rename":   "Try: 'rename store <old> <new>' or 'rename key <old> <new>'",
-		"drop":     "Try: 'drop store <name>'",
-		"mode":     "Try: 'mode default' or 'mode script'",
-		"clear":    "Try: 'cls' to clear screen",
-		"quit":     "Try: 'quit' or 'exit'",
+		"help":   "Try: '.help' or 'help'",
+		"list":   "Try: 'list all', 'list keys', or 'show stores'",
+		"show":   "Try: 'show user', 'show stores', or 'show current'",
+		"create": "Try: 'create store <name>'",
+		"delete": "Try: 'delete key <keyname>'",
+		"use":    "Try: 'use <storename>'",
+		"get":    "Try: 'get <keyname>'",
+		"set":    "Try: 'set <key> <value>'",
+		"update": "Try: 'update <key> <value>'",
+		"change": "Try: 'change username <name>' or 'change password'",
+		"rename": "Try: 'rename store <old> <new>' or 'rename key <old> <new>'",
+		"drop":   "Try: 'drop store <name>'",
+		"mode":   "Try: 'mode default' or 'mode script'",
+		"clear":  "Try: 'cls' to clear screen",
+		"quit":   "Try: 'quit' or 'exit'",
 	}
-	
+
 	// Check if input contains any keywords we can help with
 	for keyword, helpText := range helpMap {
 		if strings.Contains(input, keyword) {
