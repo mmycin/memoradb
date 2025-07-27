@@ -27,12 +27,6 @@ func StartShellSession() {
 		AutoComplete:    &autocomplete.DefaultCompleter{},
 		InterruptPrompt: "^C",
 		EOFPrompt:       "exit",
-		VimMode: false,
-		FuncIsTerminal: func() bool {
-			return true
-		},
-
-		UniqueEditLine: true,
 	})
 	if err != nil {
 		panic(err)

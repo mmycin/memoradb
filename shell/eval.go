@@ -9,7 +9,6 @@ import (
 )
 
 
-
 func Eval(command string) {
 	switch command {
 	case ".help":
@@ -45,6 +44,13 @@ func EvalMulti(commands []string) {
 			fmt.Println("Error: unknown command")
 		}
 
+	case "current":
+		if len(rest) == 1 && strings.EqualFold(strings.ToLower(rest[0]), "store") {
+			services.ShowStore()
+		} else {
+			fmt.Println("Error: unknown or incomplete command")
+		}
+
 	case "use":
 		if len(rest) == 1 {
 			services.UseStore(rest[0])
@@ -54,11 +60,11 @@ func EvalMulti(commands []string) {
 
 	case "unuse":
 		services.Unuse()
-		fmt.Println("Store unselected.")
 
 	case "create":
 		if len(rest) == 2 && strings.EqualFold(strings.ToLower(rest[0]), "store") {
 			services.CreateStore(rest[1])
+			fmt.Println("OK")
 		} else {
 			fmt.Println("Error: unknown or incomplete command")
 		}
@@ -66,6 +72,7 @@ func EvalMulti(commands []string) {
 	case "drop":
 		if len(rest) == 2 && strings.EqualFold(strings.ToLower(rest[0]), "store") {
 			services.DropStore(rest[1])
+			fmt.Println("OK")
 		} else {
 			fmt.Println("Error: unknown or incomplete command")
 		}
@@ -110,6 +117,13 @@ func EvalMulti(commands []string) {
 	case "list":
 		if len(rest) == 1  && strings.EqualFold(strings.ToLower(rest[0]), "all") {
 			services.GetAllKeys()
+		} else {
+			fmt.Println("Error: unknown command")
+		}
+
+	case "no":
+		if len(rest) == 1 && strings.EqualFold(strings.ToLower(rest[0]), "store") {
+			services.NoStore()
 		} else {
 			fmt.Println("Error: unknown command")
 		}

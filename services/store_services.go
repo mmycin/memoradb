@@ -30,10 +30,8 @@ func UseStore(name string) {
 }
 
 func Unuse() {
-	storeName = ""
-	isStoreSelected = false
+	UseStore("MEMORY")
 	fmt.Println("OK")
-
 }
 
 func CreateStore(name string) {
@@ -53,7 +51,6 @@ func CreateStore(name string) {
 		return
 	}
 	defer file.Close()
-	fmt.Printf("Created store: %s\n", name)
 }
 
 func DropStore(name string) {
@@ -67,7 +64,6 @@ func DropStore(name string) {
 		fmt.Printf("Error deleting store: %v\n", err)
 		return
 	}
-	fmt.Printf("Deleted store: %s\n", name)
 }
 
 func GetKeyValue(rest []string) {
@@ -104,6 +100,7 @@ func GetKeyValue(rest []string) {
 		utils.ShowJson(val)
 		return
 	} else {
+		fmt.Println(storeName)
 		fmt.Println(val)
 	}
 }
@@ -230,6 +227,9 @@ func ShowStores() {
 	for _, file := range files {
 		if !file.IsDir() {
 			name := utils.Decode(file.Name())
+			if name == "MEMORY" {
+				continue
+			}
 			data = append(data, []string{name})
 		}
 	}
@@ -248,4 +248,24 @@ func RenameStore(rest []string) {
 		return
 	}
 	fmt.Printf("OK\n")
+}
+
+func NoStore() {
+	storeName  = utils.Encode("MEMORY")
+	isStoreSelected = false
+	fmt.Println("OK")
+}
+
+func LoadDefaultStore() {
+	UseStore("MEMORY")
+}
+
+func ShowStore() {
+	if storeName == "" || !isStoreSelected {
+		fmt.Println("Null")
+		return
+	}
+	storeName = strings.Split(storeName, "/")[3]
+	storeName = utils.Decode(storeName)
+	fmt.Println(storeName)
 }

@@ -1,8 +1,9 @@
 package commands
 
 var Commands = []Command{
-	{".help", "Show this help message"},
+	{".HELP", "Show this help message"},
 	{"CLS", "Clear the screen"},
+	{"CURRENT STORE", "Show the current data store"},
 	{"GET key", "Retrieve value by key"},
 	{"SET key = value", "Insert or update a key-value pair"},
 	{"UPDATE key = value", "Update an existing key's value"},

@@ -7,6 +7,7 @@ import (
 	"os"
 
 	"github.com/mmycin/memoradb/auth/authorization"
+	"github.com/mmycin/memoradb/services"
 	"github.com/mmycin/memoradb/shell"
 	"github.com/mmycin/memoradb/utils"
 	"github.com/spf13/cobra"
@@ -22,6 +23,8 @@ var rootCmd = &cobra.Command{
 	Run: func(cmd *cobra.Command, args []string) {
 		isLoggedIn := authorization.Authorize()
 		if isLoggedIn {
+			services.CreateStore("MEMORY")
+			services.LoadDefaultStore()
 			utils.PrintIntro()
 			shell.StartShellSession()
 		}
