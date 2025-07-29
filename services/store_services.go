@@ -10,6 +10,7 @@ import (
 	"github.com/mmycin/memoradb/utils"
 )
 
+const MEMORY string = ":memory:"
 var (
 	storeDir string = "./.data/" + utils.Encode(".store")
 	storeName string
@@ -18,7 +19,7 @@ var (
 )
 
 func UseStore(name string) {
-	if name == "MEMORY" {
+	if name == MEMORY {
 		storeName = name
 		isStoreSelected = true
 		fmt.Println("OK")
@@ -37,7 +38,7 @@ func UseStore(name string) {
 }
 
 func Unuse() {
-	UseStore("MEMORY")
+	UseStore(MEMORY)
 }
 
 func CreateStore(name string) {
@@ -87,7 +88,7 @@ func GetKeyValue(rest []string) {
 		isShowTable = true
 	}
 
-	if storeName == "MEMORY" {
+	if storeName == MEMORY {
 		for _, kv := range data {
 			if kv.Key == key {
 				if isShowTable {
@@ -135,7 +136,7 @@ func GetAllKeys() {
 		return
 	}
 
-	if storeName == "MEMORY" {
+	if storeName == MEMORY {
 		// utils.ShowJsonAsTable(data)
 		var rows [][]string
 		for _, kv := range data {
@@ -179,7 +180,7 @@ func SetKeyValue(rest []string) {
 	}
 	key := rest[0]
 	value := strings.Join(rest[1:], " ")
-	if storeName == "MEMORY" {
+	if storeName == MEMORY {
 		data = append(data, store.Body{Key: key, Value: value})
 		fmt.Println("OK")
 		return
@@ -203,7 +204,7 @@ func UpdateKeyValue(rest []string) {
 	}
 	key := rest[0]
 	value := strings.Join(rest[1:], " ")
-	if storeName == "MEMORY" {
+	if storeName == MEMORY {
 		for i, kv := range data {
 			if kv.Key == key {
 				data[i].Value = value
@@ -233,7 +234,7 @@ func RenameKey(rest []string) {
 	}
 	oldKey := rest[1]
 	newKey := rest[2]
-	if storeName == "MEMORY" {
+	if storeName == MEMORY {
 		for i, kv := range data {
 			if kv.Key == oldKey {
 				data[i].Key = newKey
@@ -260,7 +261,7 @@ func DeleteKey(key string) {
 		fmt.Println("Error: no store selected")
 		return
 	}
-	if storeName == "MEMORY" {
+	if storeName == MEMORY {
 		for i, kv := range data {
 			if kv.Key == key {
 				data = append(data[:i], data[i+1:]...)
@@ -299,7 +300,7 @@ func ShowStores() {
 	for _, file := range files {
 		if !file.IsDir() {
 			name := utils.Decode(file.Name())
-			if name == "MEMORY" {
+			if name == MEMORY {
 				continue
 			}
 			data = append(data, []string{name})
@@ -323,13 +324,13 @@ func RenameStore(rest []string) {
 }
 
 func NoStore() {
-	storeName  = utils.Encode("MEMORY")
+	storeName  = utils.Encode(MEMORY)
 	isStoreSelected = false
 	fmt.Println("OK")
 }
 
 func LoadDefaultStore() {
-	UseStore("MEMORY")
+	UseStore(MEMORY)
 }
 
 func ShowStore() {
@@ -337,7 +338,7 @@ func ShowStore() {
 		fmt.Println("Null")
 		return
 	}
-	if storeName == "MEMORY" {
+	if storeName == MEMORY {
 		fmt.Println(storeName)
 		return
 	}
