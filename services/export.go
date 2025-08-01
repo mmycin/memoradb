@@ -1,6 +1,8 @@
 package services
 
 import (
+	"fmt"
+
 	"github.com/mmycin/memoradb/store"
 	"github.com/mmycin/memoradb/utils/exports"
 )
@@ -107,19 +109,23 @@ func ExportToHTMLTable(name string) error {
 
 func ExportToSQLite(name string) error {
 	if storeName == MEMORY {
-		if err := exports.ExportBodyToSQLite(name, data); err != nil {
+		if err := exports.ExportBodyToSQLite(name, data, "data"); err != nil {
 			return err
 		}
 		return nil
 	}
+	
 	st, err := store.NewStore(storeName)
 	if err != nil {
+		fmt.Printf("Error accessing store: %v\n", err)
 		return err
 	}
 	
-	bodies := st.All()
+	bodies := st.All() 
 	
-	if err := exports.ExportBodyToSQLite(name, bodies); err != nil {
+	
+	storename := GetStoreName()
+	if err := exports.ExportBodyToSQLite(name, bodies, storename); err != nil {
 		return err
 	}
 	return nil

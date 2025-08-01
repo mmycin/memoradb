@@ -8,28 +8,29 @@ import (
 	"github.com/mmycin/memoradb/store"
 )
 
-
-func ExportBodyToSQLite(dbFile string, bodies []store.Body) error {
+func ExportBodyToSQLite(dbFile string, bodies []store.Body, storename string) error {
 	db, err := sql.Open("sqlite3", dbFile)
 	if err != nil {
 		return err
 	}
 	defer db.Close()
-
-	// Create table if not exists
-	createTableSQL := `
-	CREATE TABLE IF NOT EXISTS data (
+	if storename == `""` {
+		return fmt.Errorf("storename is empty")
+	}
+	createTableSQL := `CREATE TABLE IF NOT EXISTS "` + storename + `" (
 		id INTEGER PRIMARY KEY AUTOINCREMENT,
 		key TEXT NOT NULL,
 		value TEXT NOT NULL
 	);`
+
 	_, err = db.Exec(createTableSQL)
 	if err != nil {
 		return fmt.Errorf("create table: %w", err)
 	}
 
-	// Prepare insert statement
-	stmt, err := db.Prepare("INSERT INTO data(key, value) VALUES(?, ?)")
+	// Prepare insert statement using the dynamic table name
+	insertSQL := `INSERT INTO "` + storename + `" (key, value) VALUES (?, ?)`
+	stmt, err := db.Prepare(insertSQL)
 	if err != nil {
 		return fmt.Errorf("prepare insert: %w", err)
 	}

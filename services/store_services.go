@@ -342,7 +342,19 @@ func ShowStore() {
 		fmt.Println(storeName)
 		return
 	}
-	storeName = strings.Split(storeName, "/")[3]
+	storeName = strings.Split(storeName, "/")[2]
 	storeName = utils.Decode(storeName)
 	fmt.Println(storeName)
+}
+
+func GetStoreName() string {
+	if storeName == "" || !isStoreSelected {
+		return "NULL"
+	}
+	if storeName == MEMORY {
+		return storeName
+	}
+	storeName = strings.Split(storeName, "/")[2]
+	storeName = utils.Decode(storeName)
+	return storeName
 }
