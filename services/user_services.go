@@ -12,7 +12,7 @@ import (
 
 func ShowUser() {
 	base := utils.Encode(".mem")
-	userDir := "./.data/" + base + "/"
+	userDir := utils.DATADIR + "/" + base + "/"
 
 	if _, err := os.Stat(userDir); os.IsNotExist(err) {
 		fmt.Println("No user found.")
@@ -61,7 +61,7 @@ func ChangePassword() {
 	}
 
 	base := utils.Encode(".mem")
-	userDir := "./.data/" + base + "/"
+	userDir := utils.DATADIR + "/" + base + "/"
 	entries, err := os.ReadDir(userDir)
 	if err != nil || len(entries) == 0 {
 		fmt.Println("User file not found.")
@@ -83,7 +83,7 @@ func ChangeUsername(username string) {
 		return
 	}
 	base := utils.Encode(".mem")
-	userDir := "./.data/" + base + "/"
+	userDir := utils.DATADIR + "/" + base + "/"
 	entries, err := os.ReadDir(userDir)
 	if err != nil || len(entries) == 0 {
 		fmt.Println("User file not found.")

@@ -12,7 +12,7 @@ import (
 
 const MEMORY string = ":memory:"
 var (
-	storeDir string = "./.data/" + utils.Encode(".store")
+	storeDir string = utils.DATADIR + "/" + utils.Encode(".store")
 	storeName string
 	isStoreSelected bool
 	data []store.Body

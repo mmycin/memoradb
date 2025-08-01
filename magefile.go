@@ -12,6 +12,13 @@ func Test() error {
 	return sh.RunV("go", "test", "./tests", "-v")
 }
 
+func Default() error {
+	err := Build()
+	if err != nil {
+		return err
+	}
+	return sh.RunV("bin/memora")
+}
 
 func Build() error {
 	output := "bin/memora"

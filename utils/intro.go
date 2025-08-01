@@ -19,7 +19,7 @@ func PrintIntro() {
 ╚═╝     ╚═╝╚══════╝╚═╝     ╚═╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝ ╚═════╝`
 
     // Tagline and version
-    tagline := "⚡ Lightning-fast in-memory key-value database ⚡"
+    tagline := "⚡ Lightning-fast key-value database ⚡"
     version := "v1.0.0"
     
     // Clear screen

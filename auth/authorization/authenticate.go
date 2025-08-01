@@ -13,7 +13,7 @@ import (
 
 func Authenticate(user auth.User) (bool, error) {
 	// 1. Set path to .data/.mem
-	dataDir := ".data"
+	dataDir := utils.DATADIR
 	memDir := filepath.Join(dataDir, utils.Encode(".mem"))
 
 	// 2. Create directory if it doesn't exist

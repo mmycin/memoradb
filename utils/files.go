@@ -8,6 +8,19 @@ import (
 	"strings"
 )
 
+var DATADIR string
+
+func init() {
+	exePath, err := os.Executable()
+	if err != nil {
+		// fallback: use current working dir
+		DATADIR, _ = os.Getwd()
+		return
+	}
+	exeDir := filepath.Dir(exePath)
+	DATADIR = filepath.Join(exeDir, ".data")
+}
+
 // WriteToFile writes a string or []byte to a file.
 func WriteToFile[T any](data T, fileName string) error {
 	file, err := os.Create(fileName)

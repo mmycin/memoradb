@@ -89,8 +89,12 @@ func ChangeUserName(fileName string, newUserName string) error {
 	}
 
 	encodedOutData := utils.Encode(string(jsonData))
+	encodedOutDataBuf, err := utils.WriteBuffer(encodedOutData)
+	if err != nil {
+		return err
+	}
 
-	err = utils.WriteToFile(encodedOutData, fileName)
+	err = utils.WriteToFile(encodedOutDataBuf, fileName)
 	if err != nil {
 		return err
 	}
@@ -130,8 +134,12 @@ func ChangePassword(fileName string, oldPassword, newPassword string) error {
 	}
 
 	encodedOutData := utils.Encode(string(jsonData))
+	encodedOutDataBuf, err := utils.WriteBuffer(encodedOutData)
+	if err != nil {
+		return err
+	}
 
-	err = utils.WriteToFile(encodedOutData, fileName)
+	err = utils.WriteToFile(encodedOutDataBuf, fileName)
 	if err != nil {
 		return err
 	}

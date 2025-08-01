@@ -119,7 +119,7 @@ func RenameStore(oldName, newName string) error {
 	var mu sync.Mutex
 	mu.Lock()
 	defer mu.Unlock()
-	var storeDir = "./.data/" + utils.Encode(".store")
+	var storeDir = utils.DATADIR + "/" + utils.Encode(".store")
 
 	encodedOldName := utils.Encode(oldName)
 	encodedNewName := utils.Encode(newName)

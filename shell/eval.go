@@ -10,6 +10,7 @@ import (
 
 
 func Eval(command string) {
+	command = strings.ToLower(strings.TrimSpace(command))
 	switch command {
 	case "ping":
 		fmt.Println("PONG")
@@ -31,6 +32,20 @@ func EvalMulti(commands []string) {
 	case "change":
 		if len(rest) == 1 && strings.EqualFold(strings.ToLower(rest[0]), "password") {
 			services.ChangePassword()
+		} else if len(rest) == 1 && strings.EqualFold(strings.ToLower(rest[0]), "username") {
+			var username string
+			fmt.Print("Enter new username: ")
+			_, err := fmt.Scanf("%s", &username)
+			if err != nil {
+				fmt.Println("Error reading username:", err)
+				return
+			}
+			username = strings.TrimSpace(username)
+			if username == "" {
+				fmt.Println("Error: empty username")
+				return
+			}
+			services.ChangeUsername(username)
 		} else if len(rest) == 2 && strings.EqualFold(strings.ToLower(rest[0]), "username") {
 			services.ChangeUsername(rest[1])
 		} else {

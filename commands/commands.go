@@ -15,6 +15,7 @@ var Commands = []Command{
 	{"CHANGE PASSWORD", "Change the current user password"},
 	{"CHANGE USERNAME", "Change the current username"},
 	{"CREATE STORE store_name", "Create a new data store"},
+	{"RENAME STORE old_name new_name", "Rename a data store"},
 	{"USE store_name", "Switch to a data store"},
 	{"UNUSE store_name", "Unselect current data store"},
 	{"LIST ALL", "List all available stores"},
