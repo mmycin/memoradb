@@ -5,9 +5,9 @@ import (
 	"os"
 	"strings"
 
-	"github.com/mmycin/memoradb/store"
-	"github.com/mmycin/memoradb/table"
-	"github.com/mmycin/memoradb/utils"
+	"github.com/mmycin/memoradb/engine/store"
+	"github.com/mmycin/memoradb/engine/table"
+	"github.com/mmycin/memoradb/engine/utils"
 )
 
 const MEMORY string = ":memory:"

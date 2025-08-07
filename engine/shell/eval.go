@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/mmycin/memoradb/commands"
-	"github.com/mmycin/memoradb/services"
+	"github.com/mmycin/memoradb/engine/commands"
+	"github.com/mmycin/memoradb/engine/services"
 )
 
 

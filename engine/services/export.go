@@ -3,8 +3,8 @@ package services
 import (
 	"fmt"
 
-	"github.com/mmycin/memoradb/store"
-	"github.com/mmycin/memoradb/utils/exports"
+	"github.com/mmycin/memoradb/engine/store"
+	"github.com/mmycin/memoradb/engine/utils/exports"
 )
 
 func ExportToCSV(name string) error {

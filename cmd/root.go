@@ -6,10 +6,10 @@ package cmd
 import (
 	"os"
 
-	"github.com/mmycin/memoradb/auth/authorization"
-	"github.com/mmycin/memoradb/services"
-	"github.com/mmycin/memoradb/shell"
-	"github.com/mmycin/memoradb/utils"
+	"github.com/mmycin/memoradb/engine/auth/authorization"
+	"github.com/mmycin/memoradb/engine/services"
+	"github.com/mmycin/memoradb/engine/shell"
+	"github.com/mmycin/memoradb/engine/utils"
 	"github.com/spf13/cobra"
 )
 

@@ -2,7 +2,7 @@ package commands
 
 import (
 	"os"
-	"github.com/mmycin/memoradb/table" // Adjust import path for your RenderTable func
+	"github.com/mmycin/memoradb/engine/table" // Adjust import path for your RenderTable func
 )
 
 // Help shows the list of supported MemoraDB shell commands with descriptions.

@@ -4,7 +4,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/mmycin/memoradb/commands"
+	"github.com/mmycin/memoradb/engine/commands"
 )
 
 type DefaultCompleter struct{}

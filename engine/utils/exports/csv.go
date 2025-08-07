@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/mmycin/memoradb/store"
+	"github.com/mmycin/memoradb/engine/store"
 )
 
 func ExportToCSV(filename string, bodies []store.Body) error {

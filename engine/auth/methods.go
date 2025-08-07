@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 
-	"github.com/mmycin/memoradb/utils"
+	"github.com/mmycin/memoradb/engine/utils"
 )
 
 func Register(user User, fileName string) error {

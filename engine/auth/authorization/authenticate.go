@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/mmycin/memoradb/auth"
-	"github.com/mmycin/memoradb/utils"
+	"github.com/mmycin/memoradb/engine/auth"
+	"github.com/mmycin/memoradb/engine/utils"
 )
 
 func Authenticate(user auth.User) (bool, error) {

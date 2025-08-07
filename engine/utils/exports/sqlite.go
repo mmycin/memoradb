@@ -5,7 +5,7 @@ import (
 	"fmt"
 
 	_ "github.com/mattn/go-sqlite3"
-	"github.com/mmycin/memoradb/store"
+	"github.com/mmycin/memoradb/engine/store"
 )
 
 func ExportBodyToSQLite(dbFile string, bodies []store.Body, storename string) error {

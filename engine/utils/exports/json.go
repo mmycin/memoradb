@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"os"
 
-	"github.com/mmycin/memoradb/store"
+	"github.com/mmycin/memoradb/engine/store"
 )
 
 func ExportToJSON(filename string, bodies []store.Body) error {

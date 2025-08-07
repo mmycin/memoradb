@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mmycin/memoradb/auth"
-	"github.com/mmycin/memoradb/utils"
+	"github.com/mmycin/memoradb/engine/auth"
+	"github.com/mmycin/memoradb/engine/utils"
 	"golang.org/x/term"
 )
 

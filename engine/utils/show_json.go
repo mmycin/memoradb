@@ -6,7 +6,7 @@ import (
 	"os"
 	"sort"
 
-	"github.com/mmycin/memoradb/table"
+	"github.com/mmycin/memoradb/engine/table"
 	"github.com/tidwall/pretty"
 )
 

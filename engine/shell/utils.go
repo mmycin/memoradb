@@ -5,7 +5,7 @@ import (
 	"strings"
 
 	"github.com/fatih/color"
-	"github.com/mmycin/memoradb/commands"
+	"github.com/mmycin/memoradb/engine/commands"
 )
 
 // handleCommand processes a single command with intelligent autocorrection

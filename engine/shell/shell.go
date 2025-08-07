@@ -8,8 +8,8 @@ import (
 	"syscall"
 
 	"github.com/chzyer/readline"
-	"github.com/mmycin/memoradb/shell/autocomplete"
-	"github.com/mmycin/memoradb/utils"
+	"github.com/mmycin/memoradb/engine/shell/autocomplete"
+	"github.com/mmycin/memoradb/engine/utils"
 )
 
 // StartShellSession runs the interactive shell session.

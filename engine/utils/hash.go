@@ -2,14 +2,9 @@ package utils
 
 import (
 	"crypto/sha256"
-	"encoding/hex"
 	"encoding/base64"
+	"encoding/hex"
 )
-
-func HashPassword(pwd string) string {
-	hash := sha256.Sum256([]byte(pwd))
-	return hex.EncodeToString(hash[:])
-}
 
 func Encode(data string) string {
 	key := byte(0xAA)
@@ -19,7 +14,6 @@ func Encode(data string) string {
 	}
 	return base64.RawURLEncoding.EncodeToString(encoded) // URL-safe, no padding
 }
-
 
 func Decode(data string) string {
 	raw, err := base64.RawURLEncoding.DecodeString(data)
@@ -31,4 +25,9 @@ func Decode(data string) string {
 		decoded[i] = raw[i] ^ 0xAA
 	}
 	return string(decoded)
+}
+
+func HashPassword(pwd string) string {
+	hash := sha256.Sum256([]byte(pwd))
+	return hex.EncodeToString(hash[:])
 }

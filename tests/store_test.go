@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/mmycin/memoradb/store"
+	"github.com/mmycin/memoradb/engine/store"
 )
 
 func testDBPath() string {

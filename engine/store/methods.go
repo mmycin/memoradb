@@ -5,7 +5,7 @@ import (
 	"os"
 	"sync"
 
-	"github.com/mmycin/memoradb/utils"
+	"github.com/mmycin/memoradb/engine/utils"
 )
 
 // Get returns value for key and bool flag.

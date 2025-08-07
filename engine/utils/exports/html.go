@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/mmycin/memoradb/store"
+	"github.com/mmycin/memoradb/engine/store"
 )
 
 func ExportToHTMLTable(filename string, bodies []store.Body) error {

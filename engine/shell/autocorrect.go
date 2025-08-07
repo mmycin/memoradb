@@ -4,7 +4,7 @@ import (
 	"strings"
 
 	"github.com/agnivade/levenshtein"
-	"github.com/mmycin/memoradb/commands"
+	"github.com/mmycin/memoradb/engine/commands"
 )
 
 // AutocorrectResult holds the result of autocorrection
