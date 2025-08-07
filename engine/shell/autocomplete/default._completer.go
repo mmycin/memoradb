@@ -98,6 +98,7 @@ func (c *DefaultCompleter) getSecondLevelSuggestions(firstCmd string) [][]rune {
 		"RENAME": {"STORE", "KEY"},
 		"DELETE": {"KEY"},
 		"UNUSE":  {"STORE"},
+		"CURRENT": {"STORE", "USER"},
 	}
 	
 	if options, exists := subCmds[firstCmd]; exists {
@@ -122,6 +123,7 @@ func (c *DefaultCompleter) getSecondLevelCompletion(firstCmd, secondArg string) 
 		"RENAME": {"STORE", "KEY"},
 		"DELETE": {"KEY"},
 		"UNUSE":  {"STORE"},
+		"CURRENT": {"STORE", "USER"},
 		"EXPORT": {"CSV", "JSON", "MARKDOWN", "YAML", "HTML", "SQLITE"},
 	}
 	

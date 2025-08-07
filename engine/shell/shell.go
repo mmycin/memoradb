@@ -86,7 +86,7 @@ func StartShellSession() {
 				}()
 
 				scriptLine = strings.TrimSpace(scriptLine)
-				if scriptLine == "exit" {
+				if scriptLine == "exit" || scriptLine == "quit()" {
 					break
 				}
 

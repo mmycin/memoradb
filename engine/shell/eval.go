@@ -64,6 +64,8 @@ func EvalMulti(commands []string) {
 	case "current":
 		if len(rest) == 1 && strings.EqualFold(strings.ToLower(rest[0]), "store") {
 			services.ShowStore()
+		} else if len(rest) == 1 && strings.EqualFold(strings.ToLower(rest[0]), "user") {
+			services.ShowUser()
 		} else {
 			fmt.Println("Error: unknown or incomplete command")
 		}

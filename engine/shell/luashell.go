@@ -16,7 +16,7 @@ var Lua *lua.LState = lua.NewState()
 // InitLua registers all Go functions to Lua environment once
 func InitLua() {
 	Lua.SetGlobal("help", Lua.NewFunction(func(L *lua.LState) int {
-		commands.Help()
+		commands.LuaHelp()
 		return 0
 	}))
 

@@ -15,3 +15,13 @@ func Help() {
 
 	table.RenderTable(os.Stdout, header, result, "", false)
 }
+
+
+func LuaHelp() {
+	header := []string{"Command", "Description"}
+	result := make([][]string, len(LuaCommands))
+	for i, cmd := range LuaCommands {
+		result[i] = []string{cmd.Name, cmd.Help}
+	}
+	table.RenderTable(os.Stdout, header, result, "", false)
+}
