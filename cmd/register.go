@@ -31,7 +31,7 @@ var registerCmd = &cobra.Command{
 		if _, err := os.Stat(memDir); os.IsNotExist(err) {
 			err := os.MkdirAll(memDir, 0755)
 			if err != nil {
-				fmt.Printf("❌ Failed to create .mem dir: %v\n", err)
+				fmt.Printf("Failed to create .mem dir: %v\n", err)
 				os.Exit(1)
 			}
 		}
@@ -39,13 +39,13 @@ var registerCmd = &cobra.Command{
 		// Read files in .mem dir
 		files, err := os.ReadDir(memDir)
 		if err != nil {
-			fmt.Printf("❌ Failed to read .mem dir: %v\n", err)
+			fmt.Printf("Failed to read .mem dir: %v\n", err)
 			os.Exit(1)
 		}
 
 		// If any file exists, assume user already registered
 		if len(files) > 0 {
-			fmt.Println("⚠️  User already exists. Skipping registration.")
+			fmt.Println("User already exists. Skipping registration.")
 			return
 		}
 
@@ -61,11 +61,11 @@ var registerCmd = &cobra.Command{
 
 		err = auth.Register(user, filePath)
 		if err != nil {
-			fmt.Printf("❌ Registration failed: %v\n", err)
+			fmt.Printf("Registration failed: %v\n", err)
 			os.Exit(1)
 		}
 
-		fmt.Println("✅ Registration successful!")
+		fmt.Println("Registration successful!")
 	},
 }
 

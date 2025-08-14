@@ -31,7 +31,7 @@ func EvalMulti(commands []string) {
 	switch root {
 	case "change":
 		if len(rest) == 1 && strings.EqualFold(strings.ToLower(rest[0]), "password") {
-			services.ChangePassword()
+			_, _ = services.ChangePassword()
 		} else if len(rest) == 1 && strings.EqualFold(strings.ToLower(rest[0]), "username") {
 			var username string
 			fmt.Print("Enter new username: ")
@@ -45,34 +45,55 @@ func EvalMulti(commands []string) {
 				fmt.Println("Error: empty username")
 				return
 			}
-			services.ChangeUsername(username)
+			err, _ = services.ChangeUsername(username)
+			if err != nil {
+				fmt.Println("Error: " + err.Error())
+			}
 		} else if len(rest) == 2 && strings.EqualFold(strings.ToLower(rest[0]), "username") {
-			services.ChangeUsername(rest[1])
+			err, _ := services.ChangeUsername(rest[1])
+			if err != nil {
+				fmt.Println("Error: " + err.Error())
+			}
 		} else {
 			fmt.Println("Error: unknown command")
 		}
 
 	case "show":
 		if strings.EqualFold(strings.ToLower(restStr), "stores") {
-			services.ShowStores()
+			err, _ := services.ShowStores()
+			if err != nil {
+				fmt.Println("Error: " + err.Error())
+			}
 		} else if strings.EqualFold(strings.ToLower(restStr), "user") {
-			services.ShowUser()
+			err, _ := services.ShowUser()
+			if err != nil {
+				fmt.Println("Error: " + err.Error())
+			}
 		} else {
 			fmt.Println("Error: unknown command")
 		}
 
 	case "current":
 		if len(rest) == 1 && strings.EqualFold(strings.ToLower(rest[0]), "store") {
-			services.ShowStore()
+			err, _ := services.ShowStore()
+			if err != nil {
+				fmt.Println("Error: " + err.Error())
+			}
 		} else if len(rest) == 1 && strings.EqualFold(strings.ToLower(rest[0]), "user") {
-			services.ShowUser()
+			err, _ := services.ShowUser()
+			if err != nil {
+				fmt.Println("Error: " + err.Error())
+			}
 		} else {
 			fmt.Println("Error: unknown or incomplete command")
 		}
 
 	case "use":
 		if len(rest) == 1 {
-			services.UseStore(rest[0])
+			err := services.UseStore(rest[0])
+			if err == nil {
+				fmt.Println("OK")
+			}
 		} else {
 			fmt.Println("Error: missing store name")
 		}
@@ -82,60 +103,85 @@ func EvalMulti(commands []string) {
 
 	case "create":
 		if len(rest) == 2 && strings.EqualFold(strings.ToLower(rest[0]), "store") {
-			services.CreateStore(rest[1])
-			fmt.Println("OK")
+			err := services.CreateStore(rest[1])
+			if err == nil {
+				fmt.Println("OK")
+			} 
 		} else {
 			fmt.Println("Error: unknown or incomplete command")
 		}
 
 	case "drop":
 		if len(rest) == 2 && strings.EqualFold(strings.ToLower(rest[0]), "store") {
-			services.DropStore(rest[1])
-			fmt.Println("OK")
+			err := services.DropStore(rest[1])
+			if err == nil {
+				fmt.Println("OK")
+			} 
 		} else {
 			fmt.Println("Error: unknown or incomplete command")
 		}
 
 	case "set":
 		if len(rest) >= 2 {
-			services.SetKeyValue(rest)
+			err, _ := services.SetKeyValue(rest)
+			if err != nil {
+				fmt.Println("Error: " + err.Error())
+			}
 		} else {
 			fmt.Println("Error: missing key or value")
 		}
 
 	case "get":
 		if len(rest) == 1 {
-			services.GetKeyValue(rest)
+			err, _ := services.GetKeyValue(rest)
+			if err != nil {
+				fmt.Println("Error: " + err.Error())
+			} 
 		} else {
 			fmt.Println("Error: unknown or incomplete command")
 		}
 
 	case "update":
 		if len(rest) == 2 {
-			services.UpdateKeyValue(rest)
+			err, _ := services.UpdateKeyValue(rest)
+			if err != nil {
+				fmt.Println("Error: " + err.Error())
+			}
 		} else {
 			fmt.Println("Error: unknown or incomplete command")
 		}
 	
 	case "rename":
 		if len(rest) == 3 && strings.EqualFold(strings.ToLower(rest[0]), "store") {
-			services.RenameStore(rest)
+			err, _ := services.RenameStore(rest)
+			if err != nil {
+				fmt.Println("Error: " + err.Error())
+			}
 		} else if len(rest) == 3 && strings.EqualFold(strings.ToLower(rest[0]), "key") {
-			services.RenameKey(rest)
+			err, _ := services.RenameKey(rest)
+			if err != nil {
+				fmt.Println("Error: " + err.Error())
+			}
 		} else {
 			fmt.Println("Error: unknown or incomplete command")
 		}
 
 	case "delete":
 		if len(rest) == 1 {
-			services.DeleteKey(rest[0])
+			err, _ := services.DeleteKey(rest[0])
+			if err != nil {
+				fmt.Println("Error: " + err.Error())
+			}
 		} else {
 			fmt.Println("Error: unknown or incomplete command")
 		}
 	
 	case "list":
 		if len(rest) == 1  && strings.EqualFold(strings.ToLower(rest[0]), "all") {
-			services.GetAllKeys()
+			err, _ := services.GetAllKeys()
+			if err != nil {
+				fmt.Println("Error: " + err.Error())
+			}
 		} else {
 			fmt.Println("Error: unknown command")
 		}
@@ -149,23 +195,35 @@ func EvalMulti(commands []string) {
 
 	case "export":
 		if len(rest) == 2 && strings.EqualFold(strings.ToLower(rest[0]), "csv") {
-			services.ExportToCSV(rest[1])
-			fmt.Println("OK")
+			err := services.ExportToCSV(rest[1])
+			if err != nil {
+				fmt.Println("Error: " + err.Error())
+			}
 		} else if len(rest) == 2 && strings.EqualFold(strings.ToLower(rest[0]), "json") {
-			services.ExportToJSON(rest[1])
-			fmt.Println("OK")
+			err := services.ExportToJSON(rest[1])
+			if err != nil {
+				fmt.Println("Error: " + err.Error())
+			}
 		} else if len(rest) == 2 && strings.EqualFold(strings.ToLower(rest[0]), "markdown") {
-			services.ExportToMarkdown(rest[1])
-			fmt.Println("OK")
+			err := services.ExportToMarkdown(rest[1])
+			if err != nil {
+				fmt.Println("Error: " + err.Error())
+			}
 		} else if len(rest) == 2 && strings.EqualFold(strings.ToLower(rest[0]), "yaml") {
-			services.ExportToYAML(rest[1])
-			fmt.Println("OK")
+			err := services.ExportToYAML(rest[1])
+			if err != nil {
+				fmt.Println("Error: " + err.Error())
+			}
 		} else if len(rest) == 2 && strings.EqualFold(strings.ToLower(rest[0]), "html") {
-			services.ExportToHTMLTable(rest[1])
-			fmt.Println("OK")
+			err := services.ExportToHTMLTable(rest[1])
+			if err != nil {
+				fmt.Println("Error: " + err.Error())
+			}
 		} else if len(rest) == 2 && strings.EqualFold(strings.ToLower(rest[0]), "sqlite") {
-			services.ExportToSQLite(rest[1])
-			fmt.Println("OK")
+			err := services.ExportToSQLite(rest[1])
+			if err != nil {
+				fmt.Println("Error: " + err.Error())
+			}
 		} else {
 			fmt.Println("Error: unknown command")
 		}

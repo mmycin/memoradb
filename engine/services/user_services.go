@@ -1,6 +1,7 @@
 package services
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"strings"
@@ -10,35 +11,36 @@ import (
 	"golang.org/x/term"
 )
 
-func ShowUser() {
+func ShowUser() (error, string) {
 	base := utils.Encode(".mem")
 	userDir := utils.DATADIR + "/" + base + "/"
 
 	if _, err := os.Stat(userDir); os.IsNotExist(err) {
 		fmt.Println("No user found.")
-		return
+		return errors.New("no user found"), "NULL"
 	}
 
 	entries, err := os.ReadDir(userDir)
 	if err != nil {
 		fmt.Println("Error reading user directory:", err)
-		return
+		return errors.New("error reading user directory: " + err.Error()), "NULL"
 	}
 	if len(entries) == 0 {
 		fmt.Println("No users found.")
-		return
+		return errors.New("no users found"), "NULL"
 	}
 
 	fileName := userDir + entries[0].Name()
 	user, err := auth.ReadUser(fileName)
 	if err != nil {
 		fmt.Println("Error reading user file:", err)
-		return
+		return errors.New("error reading user file: " + err.Error()), "NULL"
 	}
 	fmt.Println("Username:", user.Username)
+	return nil, user.Username
 }
 
-func ChangePassword() {
+func ChangePassword() (error, bool) {
 	fmt.Print("Enter Old password: ")
 	byteOldPassword, _ := term.ReadPassword(int(os.Stdin.Fd()))
 	fmt.Println()
@@ -57,7 +59,7 @@ func ChangePassword() {
 
 	if newPass != confirm {
 		fmt.Println("Passwords do not match.")
-		return
+		return errors.New("passwords do not match"), false
 	}
 
 	base := utils.Encode(".mem")
@@ -65,35 +67,39 @@ func ChangePassword() {
 	entries, err := os.ReadDir(userDir)
 	if err != nil || len(entries) == 0 {
 		fmt.Println("User file not found.")
-		return
+		return errors.New("user file not found"), false
 	}
 	fileName := userDir + entries[0].Name()
 	err = auth.ChangePassword(fileName, oldPass, newPass)
 	if err != nil {
 		fmt.Println("Error changing password:", err)
+		return errors.New("error changing password: " + err.Error()), false
 	} else {
 		fmt.Println("Password changed successfully.")
+		return nil, true
 	}
 }
 
-func ChangeUsername(username string) {
+func ChangeUsername(username string) (error, bool) {
 	username = strings.TrimSpace(username)
 	if username == "" {
 		fmt.Println("Error: empty username")
-		return
+		return errors.New("empty username"), false	
 	}
 	base := utils.Encode(".mem")
 	userDir := utils.DATADIR + "/" + base + "/"
 	entries, err := os.ReadDir(userDir)
 	if err != nil || len(entries) == 0 {
 		fmt.Println("User file not found.")
-		return
+		return errors.New("user file not found"), false
 	}
 	fileName := userDir + entries[0].Name()
 	err = auth.ChangeUserName(fileName, username)
 	if err != nil {
 		fmt.Println("Error changing username:", err)
+		return errors.New("error changing username: " + err.Error()), false
 	} else {
 		fmt.Println("Username changed successfully.")
+		return nil, true
 	}
 }

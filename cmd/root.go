@@ -8,8 +8,8 @@ import (
 
 	"github.com/mmycin/memoradb/engine/auth/authorization"
 	"github.com/mmycin/memoradb/engine/services"
-	"github.com/mmycin/memoradb/engine/shell"
 	"github.com/mmycin/memoradb/engine/utils"
+	"github.com/mmycin/memoradb/shell"
 	"github.com/spf13/cobra"
 )
 

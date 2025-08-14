@@ -8,7 +8,7 @@ import (
 	"syscall"
 
 	"github.com/chzyer/readline"
-	"github.com/mmycin/memoradb/engine/shell/autocomplete"
+	"github.com/mmycin/memoradb/shell/autocomplete"
 	"github.com/mmycin/memoradb/engine/utils"
 )
 

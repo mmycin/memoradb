@@ -15,6 +15,7 @@ testcode
 
 go.sum
 
+*.exe
 *.mem
 *.sh
 bin

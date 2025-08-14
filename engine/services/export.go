@@ -124,7 +124,10 @@ func ExportToSQLite(name string) error {
 	bodies := st.All() 
 	
 	
-	storename := GetStoreName()
+	err, storename := GetStoreName()
+	if err != nil {
+		return err
+	}
 	if err := exports.ExportBodyToSQLite(name, bodies, storename); err != nil {
 		return err
 	}
