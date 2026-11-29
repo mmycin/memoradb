@@ -1,4 +1,5 @@
 //go:build mage
+
 package main
 
 import (
@@ -9,32 +10,27 @@ import (
 )
 
 func Test() error {
-	return sh.RunV("go", "test", "./tests", "-v")
+	return sh.RunV("go", "test", "-race", "-v", "./...")
 }
 
 func Default() error {
-	err := Build()
-	if err != nil {
+	if err := Build(); err != nil {
 		return err
 	}
-	return sh.RunV("bin/memora")
+	return sh.RunV("bin/memoradb")
 }
 
 func Build() error {
-	output := "bin/memora"
+	output := "bin/memoradb"
 	if runtime.GOOS == "windows" {
 		output += ".exe"
 	}
 	fmt.Printf("Building for %s, output: %s\n", runtime.GOOS, output)
-	return sh.RunV("go", "build", "-ldflags=-s -w", "-o", output, "main.go")
+	return sh.RunV("go", "build", "-ldflags=-s -w", "-o", output, "./cmd/memoradb")
 }
 
 func Run() error {
-	return sh.RunV("go", "run", "main.go")
-}
-
-func Serve() error {
-	return sh.RunV("go", "run", "main.go", "serve")
+	return sh.RunV("go", "run", "./cmd/memoradb")
 }
 
 func Clean() error {
